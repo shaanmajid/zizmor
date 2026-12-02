@@ -358,33 +358,48 @@ async fn run(app: &mut App) -> Result<ExitCode, Error> {
             );
         }
 
-        for (group, input_key, input) in registry.iter_inputs() {
-            Span::current().pb_set_message(input_key.presentation_path());
+        // Online audits spend most of their time waiting on the network, so
+        // we audit a few inputs at once to overlap that latency. `buffered`
+        // yields results in input order, so findings, logs, and errors are
+        // reported exactly as if the inputs had been audited sequentially.
+        let mut input_stream = futures::stream::iter(registry.iter_inputs())
+            .map(|(group, input_key, input)| {
+                let audit_registry = &audit_registry;
+                async move {
+                    Span::current().pb_set_message(input_key.presentation_path());
 
-            if input.as_document().has_anchors() {
-                warn_once!(
-                    "one or more inputs contains YAML anchors; see https://docs.zizmor.sh/usage/#yaml-anchors for details"
-                );
-            }
+                    if input.as_document().has_anchors() {
+                        warn_once!(
+                            "one or more inputs contains YAML anchors; see https://docs.zizmor.sh/usage/#yaml-anchors for details"
+                        );
+                    }
 
-            let mut completion_stream = FuturesOrdered::new();
-            for (ident, audit) in audit_registry.iter_audits() {
-                tracing::debug!("scheduling {ident} on {input}", input = input.key());
+                    let mut completion_stream = FuturesOrdered::new();
+                    for (ident, audit) in audit_registry.iter_audits() {
+                        tracing::debug!("scheduling {ident} on {input}", input = input.key());
 
-                completion_stream.push_back(audit.audit(ident, input, group));
-            }
+                        completion_stream.push_back(audit.audit(ident, input, group));
+                    }
 
-            while let Some(findings) = completion_stream.next().await {
-                let findings = findings.map_err(|err| Error::Audit {
-                    ident: err.ident(),
-                    source: err,
-                    input: input.key().to_string(),
-                })?;
+                    let mut findings = vec![];
+                    while let Some(audit_findings) = completion_stream.next().await {
+                        findings.extend(audit_findings.map_err(|err| Error::Audit {
+                            ident: err.ident(),
+                            source: err,
+                            input: input.key().to_string(),
+                        })?);
 
-                results.extend(findings);
+                        Span::current().pb_inc(1);
+                    }
 
-                Span::current().pb_inc(1);
-            }
+                    Ok::<_, Error>((input_key, findings))
+                }
+            })
+            .buffered(CONCURRENT_INPUT_AUDITS);
+
+        while let Some(result) = input_stream.next().await {
+            let (input_key, findings) = result?;
+            results.extend(findings);
 
             tracing::info!(
                 "🌈 completed {input}",
@@ -435,6 +450,9 @@ async fn run(app: &mut App) -> Result<ExitCode, Error> {
         Ok(results.exit_code())
     }
 }
+
+/// The number of inputs to audit concurrently.
+const CONCURRENT_INPUT_AUDITS: usize = 4;
 
 #[tokio::main]
 async fn main() -> ExitCode {
