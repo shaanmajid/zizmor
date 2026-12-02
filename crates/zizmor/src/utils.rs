@@ -19,6 +19,39 @@ pub(crate) static BASH: LazyLock<tree_sitter::Language> =
 pub(crate) static PWSH: LazyLock<tree_sitter::Language> =
     LazyLock::new(|| tree_sitter_powershell::LANGUAGE.into());
 
+// Shared shell queries. These are compiled on first use, since query
+// compilation is expensive (especially for PowerShell) and many inputs
+// never need them.
+
+/// Matches simple bash commands along with their arguments.
+pub(crate) static BASH_COMMAND_QUERY: LazyLock<SpannedQuery> = LazyLock::new(|| {
+    SpannedQuery::new("(command name: (_) @cmd argument: (_)+ @args) @span", &BASH)
+});
+
+/// Matches PowerShell commands along with their arguments.
+pub(crate) static PWSH_COMMAND_QUERY: LazyLock<SpannedQuery> = LazyLock::new(|| {
+    // Include non-argument children in the repetition so they don't split the captures.
+    SpannedQuery::new(
+        r#"
+(command
+  name: [
+    (command_name) @cmd
+    (invocation_operator_command command: (command_argument) @cmd)
+  ]
+  [
+    (command_argument) @args
+    (command_parameter) @args
+    (redirection)
+    (comment)
+    (line_continuation)
+    (verbatim_arguments)
+  ]+
+) @span
+"#,
+        &PWSH,
+    )
+});
+
 macro_rules! pat {
     ($pat:expr) => {
         ContextPattern::new($pat)

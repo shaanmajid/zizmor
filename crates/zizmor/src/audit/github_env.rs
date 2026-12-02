@@ -1,11 +1,10 @@
 use std::ops::{Deref as _, Range};
+use std::sync::LazyLock;
 
 use anyhow::{Context as _, Result};
 use github_actions_models::action;
 use github_actions_models::workflow::job;
-use tree_sitter::{
-    Language, Parser, QueryCapture, QueryCursor, QueryMatches, StreamingIterator as _, Tree,
-};
+use tree_sitter::{QueryCapture, QueryCursor, QueryMatches, StreamingIterator as _, Tree};
 
 use super::{Audit, AuditLoadError, audit_meta};
 use crate::audit::AuditError;
@@ -22,15 +21,7 @@ static_regex!(
     r#"(?mi)^.+\s*>>?\s*"?%(?<destination>GITHUB_ENV|GITHUB_PATH)%"?.*$"#
 );
 
-pub(crate) struct GitHubEnv {
-    bash: Language,
-
-    // cached queries
-    bash_redirect_query: utils::SpannedQuery,
-    bash_pipeline_query: utils::SpannedQuery,
-    pwsh_redirect_query: utils::SpannedQuery,
-    pwsh_pipeline_query: utils::SpannedQuery,
-}
+pub(crate) struct GitHubEnv;
 
 audit_meta!(GitHubEnv, "github-env", "dangerous use of environment file");
 
@@ -113,6 +104,16 @@ const PWSH_PIPELINE_QUERY: &str = r#"
 ) @span
 "#;
 
+// Queries are compiled on first use, since most workflows never need them.
+static BASH_REDIRECT: LazyLock<utils::SpannedQuery> =
+    LazyLock::new(|| utils::SpannedQuery::new(BASH_REDIRECT_QUERY, &utils::BASH));
+static BASH_PIPELINE: LazyLock<utils::SpannedQuery> =
+    LazyLock::new(|| utils::SpannedQuery::new(BASH_PIPELINE_QUERY, &utils::BASH));
+static PWSH_REDIRECT: LazyLock<utils::SpannedQuery> =
+    LazyLock::new(|| utils::SpannedQuery::new(PWSH_REDIRECT_QUERY, &utils::PWSH));
+static PWSH_PIPELINE: LazyLock<utils::SpannedQuery> =
+    LazyLock::new(|| utils::SpannedQuery::new(PWSH_PIPELINE_QUERY, &utils::PWSH));
+
 impl GitHubEnv {
     fn bash_echo_arg_is_safe(&self, arg: &QueryCapture<'_>) -> bool {
         // Different cases we handle:
@@ -157,11 +158,7 @@ impl GitHubEnv {
         &self,
         script_body: &'hay str,
     ) -> Result<Vec<(&'hay str, Range<usize>)>, AuditError> {
-        let mut parser = Parser::new();
-        parser
-            .set_language(&self.bash)
-            .context("failed to set bash language for parser")
-            .map_err(Self::err)?;
+        let mut parser = utils::bash_parser();
 
         let mut cursor = QueryCursor::new();
 
@@ -176,17 +173,14 @@ impl GitHubEnv {
         // out false positives like `echo "foo" >> $GITHUB_ENV`, where
         // the LHS is something trivial like `echo` with only string
         // literal arguments (no variable expansions).
-        let matches = self.query(&self.bash_redirect_query, &mut cursor, &tree, script_body);
-        let cmd = self
-            .bash_redirect_query
+        let matches = self.query(&BASH_REDIRECT, &mut cursor, &tree, script_body);
+        let cmd = BASH_REDIRECT
             .capture_index_for_name("cmd")
             .expect("internal error: missing capture index for 'cmd'");
-        let args = self
-            .bash_redirect_query
+        let args = BASH_REDIRECT
             .capture_index_for_name("args")
             .expect("internal error: missing capture index for 'args'");
-        let destination = self
-            .bash_redirect_query
+        let destination = BASH_REDIRECT
             .capture_index_for_name("destination")
             .expect("internal error: missing capture index for 'destination'");
 
@@ -213,7 +207,7 @@ impl GitHubEnv {
                 let span = mat
                     .captures()
                     .iter()
-                    .find(|cap| cap.index == self.bash_redirect_query.span_idx)
+                    .find(|cap| cap.index == BASH_REDIRECT.span_idx)
                     .expect("internal error: expected capture for span");
 
                 let destination = {
@@ -232,7 +226,7 @@ impl GitHubEnv {
 
         let queries = [
             // matches the `cmd | ... | tee $GITHUB_ENV` pattern
-            &self.bash_pipeline_query,
+            &BASH_PIPELINE,
         ];
 
         for query in queries {
@@ -286,7 +280,7 @@ impl GitHubEnv {
         let run = utils::run::ParsedRun::parse(script_body, "pwsh").map_err(Self::err)?;
 
         let mut cursor = QueryCursor::new();
-        let queries = [&self.pwsh_redirect_query, &self.pwsh_pipeline_query];
+        let queries = [&PWSH_REDIRECT, &PWSH_PIPELINE];
         let mut matching_spans = vec![];
 
         for query in queries {
@@ -349,27 +343,7 @@ impl Audit for GitHubEnv {
     where
         Self: Sized,
     {
-        let bash: Language = tree_sitter_bash::LANGUAGE.into();
-        let mut bash_parser = Parser::new();
-        bash_parser
-            .set_language(&bash)
-            .context("failed to load bash parser")
-            .map_err(AuditLoadError::Skip)?;
-
-        let pwsh = tree_sitter_powershell::LANGUAGE.into();
-        let mut pwsh_parser = Parser::new();
-        pwsh_parser
-            .set_language(&pwsh)
-            .context("failed to load powershell parser")
-            .map_err(AuditLoadError::Skip)?;
-
-        Ok(Self {
-            bash_redirect_query: utils::SpannedQuery::new(BASH_REDIRECT_QUERY, &bash),
-            bash_pipeline_query: utils::SpannedQuery::new(BASH_PIPELINE_QUERY, &bash),
-            pwsh_redirect_query: utils::SpannedQuery::new(PWSH_REDIRECT_QUERY, &pwsh),
-            pwsh_pipeline_query: utils::SpannedQuery::new(PWSH_PIPELINE_QUERY, &pwsh),
-            bash,
-        })
+        Ok(Self)
     }
 
     async fn audit_step<'doc>(
