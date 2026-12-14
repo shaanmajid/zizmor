@@ -1,0 +1,14 @@
+[
+  {
+    "version": ".",
+    "title": "v1.33.1 (stable)",
+    "aliases": [
+      "latest"
+    ]
+  },
+  {
+    "version": "dev",
+    "title": "dev (unreleased)",
+    "aliases": []
+  }
+]
