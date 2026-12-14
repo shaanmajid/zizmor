@@ -1,0 +1,2594 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta name="robots" content="noindex">
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Usage tips and recipes for running zizmor locally and in CI&#x2f;CD.">
+      
+      
+      
+        <link rel="canonical" href="https://shaanmajid.github.io/zizmor/usage/">
+      
+      
+      
+        <link rel="prev" href="../quickstart/">
+      
+      
+        <link rel="next" href="../audits/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon48x48.png">
+      <meta name="generator" content="zensical-0.1.0">
+    
+    
+      
+        <title>Usage - zizmor</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010M6%2013h8l-3.5%203.5%201.42%201.42L17.84%2012l-5.92-5.92L10.5%207.5%2014%2011H6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/magiclink.css">
+    
+      <link rel="stylesheet" href="../assets/chips.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta property="og:type" content="website" />
+<meta property="og:title" content="Usage - zizmor" />
+<meta property="og:description" content="Usage tips and recipes for running zizmor locally and in CI/CD." />
+<meta property="og:image" content="https://shaanmajid.github.io/zizmor/assets/images/social/usage.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://shaanmajid.github.io/zizmor/usage/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Usage - zizmor" />
+<meta property="twitter:description" content="Usage tips and recipes for running zizmor locally and in CI/CD." />
+<meta property="twitter:image" content="https://shaanmajid.github.io/zizmor/assets/images/social/usage.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="zizmor" class="md-header__button md-logo" aria-label="zizmor" data-md-component="logo">
+      
+  <img src="../assets/rainbow.svg" alt="zizmor">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            zizmor
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Usage
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/zizmorcore/zizmor" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="zizmor" class="md-nav__button md-logo" aria-label="zizmor" data-md-component="logo">
+      
+  <img src="../assets/rainbow.svg" alt="zizmor">
+
+    </a>
+    zizmor
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/zizmorcore/zizmor" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Welcome
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Usage
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Usage
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#input-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Input collection
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operating-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operating Modes
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operating Modes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#github-api-token-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GitHub API token permissions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Output formats
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output formats">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cargo-style-output-plain" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cargo-style output ("plain")
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cargo-style output (&quot;plain&quot;)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#audit-documentation-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audit documentation links
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#color-customization" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Color customization
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#json" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        JSON
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sarif" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SARIF
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GitHub Annotations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exit codes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-personas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Using personas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auto-fixing-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Auto-fixing results
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Auto-fixing results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unsafe-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unsafe fixes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Limitations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtering-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Filtering results
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ignoring-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ignoring results
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ignoring results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With comments
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-zizmoryml" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With <code>zizmor.yml</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disabling-ignores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Disabling ignores
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caching-between-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Caching between runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-github-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other GitHub hosts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Limitations
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limitations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#static-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>zizmor</code> is a <em>static</em> analysis tool
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definitions-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>zizmor</code> audits workflow and action <em>definitions</em> only
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yaml-anchors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        YAML anchors
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parallel-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parallel steps
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-lockfiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GitHub Actions workflow lockfiles
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../audits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Audit Rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Integrations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release Notes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Hacking on zizmor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trophy-case/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trophy case 🏆
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#input-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Input collection
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operating-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operating Modes
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operating Modes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#github-api-token-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GitHub API token permissions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Output formats
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output formats">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cargo-style-output-plain" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cargo-style output ("plain")
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cargo-style output (&quot;plain&quot;)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#audit-documentation-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Audit documentation links
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#color-customization" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Color customization
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#json" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        JSON
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sarif" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        SARIF
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GitHub Annotations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exit codes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-personas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Using personas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#auto-fixing-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Auto-fixing results
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Auto-fixing results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unsafe-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Unsafe fixes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Limitations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtering-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Filtering results
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ignoring-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ignoring results
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ignoring results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With comments
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#with-zizmoryml" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        With <code>zizmor.yml</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disabling-ignores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Disabling ignores
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caching-between-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Caching between runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-github-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other GitHub hosts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limitations_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Limitations
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Limitations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#static-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>zizmor</code> is a <em>static</em> analysis tool
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definitions-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>zizmor</code> audits workflow and action <em>definitions</em> only
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yaml-anchors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        YAML anchors
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parallel-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parallel steps
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-lockfiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GitHub Actions workflow lockfiles
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/zizmorcore/zizmor/edit/main/docs/usage.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/zizmorcore/zizmor/raw/main/docs/usage.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-code-2" viewBox="0 0 24 24"><path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"/><path d="M14 2v5a1 1 0 0 0 1 1h5M5 16l-3 3 3 3M9 22l3-3-3-3"/></svg>
+    </a>
+  
+
+
+<h1 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">🔗</a></h1>
+<h2 id="input-collection">Input collection<a class="headerlink" href="#input-collection" title="Permanent link">🔗</a></h2>
+<p>Before auditing, <code>zizmor</code> performs an input collection phase.</p>
+<p>There are four input sources that <code>zizmor</code> knows about:</p>
+<ol>
+<li>Individual input files, e.g. <code>foo.yml</code>, <code>my-action/action.yml</code>,
+   and <code>.pre-commit-config.yaml</code>;</li>
+<li>
+<p>"Local" directories, e.g. <code>my-repo/</code>;</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As of zizmor <code>v1.32.0</code>, local directories are collected differently
+depending on whether or not they're a Git repository.
+See below for more information.</p>
+</div>
+</li>
+<li>
+<p>"Remote" (GitHub) repositories in the form of a "slug", e.g.
+   <code>pypa/sampleproject</code>;</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>By default, a remote repository will be audited from the <code>HEAD</code>
+of the default branch. To control this, you can append a Git
+reference to the slug:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># audit at HEAD on the default branch</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>zizmor<span class="w"> </span>example/example
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># audit at branch or tag `v1`</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>zizmor<span class="w"> </span>example/example@v1
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># audit at a specific SHA</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>zizmor<span class="w"> </span>example/example@abababab...
+</span></code></pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Remote auditing requires Internet access and a GitHub <abbr title="Application Programming Interface">API</abbr> token.
+See <a href="#operating-modes">Operating Modes</a> and
+<a href="#github-api-token-permissions">GitHub <abbr title="Application Programming Interface">API</abbr> token permissions</a> for more
+information.</p>
+</div>
+</li>
+<li>
+<p>Standard input, via <code>-</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Support for auditing from standard input is available in <code>v1.24.0</code>
+and later.</p>
+</div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># pipe a workflow from stdin</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cat<span class="w"> </span>workflow.yml<span class="w"> </span><span class="p">|</span><span class="w"> </span>zizmor<span class="w"> </span>-
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># or use a heredoc</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>zizmor<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="s">on: push</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="s">jobs:</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="s">  test:</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="s">    runs-on: ubuntu-latest</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="s">    steps:</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="s">      - uses: actions/checkout@v3</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="s">EOF</span>
+</span></code></pre></div>
+<p>When reading from stdin, <code>zizmor</code> automatically infers the input type
+(workflow, action, Dependabot config, or pre-commit config/hook definition).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>-</code> cannot be combined with other inputs, and <code>--fix</code> is not
+supported with stdin input.</p>
+</div>
+</li>
+</ol>
+<p><code>zizmor</code> can audit multiple inputs in the same run, and different input
+sources can be mixed and matched:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># audit a single local workflow, an entire local directory, and</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1"># a remote repository all in the same run</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>zizmor<span class="w"> </span>../example.yml<span class="w"> </span>../other-repo/<span class="w"> </span>example/example
+</span></code></pre></div>
+<p>When auditing local directories and/or remote repositories, <code>zizmor</code> will
+collect all known input kinds by default. To configure collection behavior,
+you can use the <code>--collect=...</code> option.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># collect everything regardless of `.gitignore` patterns</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>zizmor<span class="w"> </span>--collect<span class="o">=</span>all<span class="w"> </span>example/example
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># collect everything while respecting `.gitignore` patterns (the default)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>zizmor<span class="w"> </span>--collect<span class="o">=</span>default<span class="w"> </span>example/example
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># collect only workflows</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>zizmor<span class="w"> </span>--collect<span class="o">=</span>workflows<span class="w"> </span>example/example
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="c1"># collect only actions</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>zizmor<span class="w"> </span>--collect<span class="o">=</span>actions<span class="w"> </span>example/example
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="c1"># collect only Dependabot configs</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>zizmor<span class="w"> </span>--collect<span class="o">=</span>dependabot<span class="w"> </span>example/example
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="c1"># collect only pre-commit inputs</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>zizmor<span class="w"> </span>--collect<span class="o">=</span>pre-commit<span class="w"> </span>example/example
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="c1"># collect both workflows and actions, but nothing else</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>zizmor<span class="w"> </span>--collect<span class="o">=</span>workflows,actions<span class="w"> </span>example/example
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>As of <code>v1.32.0</code>, zizmor's input collection is "root aware."
+That means that zizmor specializes its local directory collection
+depending on whether the input is a Git root.</p>
+<p>This changes which inputs are collected by default by limiting
+zizmor to only inputs that would actually be used, rather than
+trying to discover every possible valid workflow, pre-commit config,
+etc.</p>
+<p>For example, if <code>zizmor foo/</code> is invoked and <code>foo/</code> is a Git repository
+root, then zizmor will collect <code>foo/.github/workflows/ci.yml</code> but <strong>not</strong>
+<code>foo/third_party/bar/.github/workflows/ci.yml</code>, since the latter would
+not actually be used by GitHub Actions.</p>
+<p>However, if <code>zizmor foo/third_party/</code> is invoked then all nested
+inputs <em>will</em> be collected, since <code>foo/third_pary/</code> is not itself
+a Git root.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><code>--collect=all</code> can be significantly slower than <code>--collect=default</code>,
+particularly when collecting from directories that contain large
+hierarchies of paths that would be ignored by <code>.gitignore</code> patterns.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><code>--collect=...</code> only controls input collection from repository input
+sources. In other words, <code>zizmor --collect=actions workflow.yml</code>
+<em>will</em> audit <code>workflow.yml</code>, since it was passed explicitly and not
+collected indirectly.</p>
+</div>
+<p>By default, <code>zizmor</code> will warn (but not fail) if it fails to parse an
+input file. To turn these warnings into failures,
+you can use the <code>--strict-collection</code> option:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># fail if any files collected from example/example fail to parse</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>zizmor<span class="w"> </span>--strict-collection<span class="w"> </span>example/example
+</span></code></pre></div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><code>--strict-collection</code> is available in <code>v1.7.0</code> and later.</p>
+</div>
+<h2 id="operating-modes">Operating Modes<a class="headerlink" href="#operating-modes" title="Permanent link">🔗</a></h2>
+<p><code>zizmor</code> has three <em>operating modes</em>:</p>
+<ul>
+<li><strong>Offline</strong>: <code>zizmor</code> will not access the Internet,
+  will not fetch remote repositories, and will not perform
+  any audits that require online access (e.g. to the GitHub <abbr title="Application Programming Interface">API</abbr>).</li>
+<li><strong>Online</strong>: <code>zizmor</code> will fetch remote repositories
+  as necessary, and will perform all audits that require
+  online access.</li>
+<li><strong>Online sans audits</strong>: <code>zizmor</code> will fetch remote repositories
+  as necessary, but will skip any audits that require online access.</li>
+</ul>
+<p><code>zizmor</code> attempts to select a default operating mode based on the user's
+environment:</p>
+<ul>
+<li>If <code>ZIZMOR_OFFLINE</code> is set, then <code>zizmor</code> runs in offline mode.</li>
+<li>If <code>GH_TOKEN</code>, <code>GITHUB_TOKEN</code> or <code>ZIZMOR_GITHUB_TOKEN</code> is set, then <code>zizmor</code> runs in online mode with audits.<ul>
+<li>Additionally <code>ZIZMOR_NO_ONLINE_AUDITS</code> is set, then <code>zizmor</code> runs
+  online sans audits.</li>
+</ul>
+</li>
+<li>If neither <code>ZIZMOR_OFFLINE</code> nor <code>GH_TOKEN</code>/<code>GITHUB_TOKEN</code>/<code>ZIZMOR_GITHUB_TOKEN</code> are set, then <code>zizmor</code> runs
+  in offline mode.</li>
+</ul>
+<p>Or, as a flowchart:</p>
+<pre class="mermaid"><code>flowchart TD
+  B{ZIZMOR_OFFLINE set?} -- Yes --&gt; C[Offline mode]
+  B -- No --&gt; D{GH_TOKEN/GITHUB_TOKEN/ZIZMOR_GITHUB_TOKEN set?}
+  D -- No --&gt; C
+  D -- Yes --&gt; E{ZIZMOR_NO_ONLINE_AUDITS set?}
+  E -- Yes --&gt; F[Online sans audits mode]
+  E -- No --&gt; G[Online mode]</code></pre>
+<p>Each operating mode can also be made explicit through command-line flags:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># force offline, even if GH_TOKEN/GITHUB_TOKEN/ZIZMOR_GITHUB_TOKEN is present</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># this disables all online actions, including repository fetches</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>zizmor<span class="w"> </span>--offline<span class="w"> </span>workflow.yml
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># passing a token explicitly will enable online mode</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1"># in this case, we use the `gh` CLI token</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>zizmor<span class="w"> </span>--gh-token<span class="w"> </span><span class="k">$(</span>gh<span class="w"> </span>auth<span class="w"> </span>token<span class="k">)</span><span class="w"> </span>workflow.yml
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="c1"># online for the purpose of fetching the input (example/example),</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c1"># but all audits themselves are offline</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>zizmor<span class="w"> </span>--no-online-audits<span class="w"> </span>--gh-token<span class="w"> </span><span class="k">$(</span>gh<span class="w"> </span>auth<span class="w"> </span>token<span class="k">)</span><span class="w"> </span>example/example
+</span></code></pre></div>
+<h3 id="github-api-token-permissions">GitHub <abbr title="Application Programming Interface">API</abbr> token permissions<a class="headerlink" href="#github-api-token-permissions" title="Permanent link">🔗</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>If you're running <code>zizmor</code> locally with an online mode, it is
+<strong>strongly recommended</strong> that you use <code>gh auth token</code> from the <a href="https://cli.github.com/">GitHub CLI</a>
+to automatically access an <abbr title="Application Programming Interface">API</abbr> token and avoid error-prone manual
+provisioning.</p>
+<p>This token is almost always pre-configured with sufficient permissions,
+meaning that you <strong>do not</strong> need any of the manual steps below.</p>
+</div>
+<p>When running in an online mode, <code>zizmor</code> uses the GitHub <abbr title="Application Programming Interface">API</abbr> for
+various operations, including fetching a repository's contents
+(for the collection phase) and fetching tag/branch/commit histories
+(for the auditing phase).</p>
+<p>Generally speaking, <code>zizmor</code> does <strong>not</strong> require any special permissions
+from its GitHub <abbr title="Application Programming Interface">API</abbr> token: it uses the token <em>primarily</em> to provide
+authentication for rate-limited <abbr title="Application Programming Interface">API</abbr> requests.</p>
+<p>However, if you are auditing a private remote repository (e.g.
+<code>zizmor myorg/private-repo</code>) or auditing <em>any</em> input that contains
+private references (e.g. <code class="language-yaml highlight"><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">myorg/private-action</span></code>), then
+you may need to provision permissions for the token:</p>
+<ul>
+<li><code class="language-yaml highlight"><span class="nt">contents</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">read</span></code> for GitHub Actions</li>
+<li><code>repo</code> for OAuth tokens and "classic" <abbr title="Personal Access Tokens">PATs</abbr></li>
+<li>An appropriate repository access scope for fine-grained <abbr title="Personal Access Tokens">PATs</abbr></li>
+</ul>
+<p>In addition to these permissions, some integrations of <code>zizmor</code>
+(like GitHub Advanced Security) may require additional permissions
+in the context of GitHub Actions. See
+<a href=".././integrations/#github-actions">Integration - GitHub Actions</a> for more details.</p>
+<h2 id="output-formats">Output formats<a class="headerlink" href="#output-formats" title="Permanent link">🔗</a></h2>
+<p><code>zizmor</code> always produces output on <code>stdout</code>.</p>
+<h3 id="cargo-style-output-plain">Cargo-style output ("plain")<a class="headerlink" href="#cargo-style-output-plain" title="Permanent link">🔗</a></h3>
+<p>By default, <code>zizmor</code> produces <code>cargo</code>-style diagnostic output.</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="go">error[template-injection]: code injection via template expansion</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="go">  --&gt; ./tests/integration/test-data/template-injection/pr-425-backstop/action.yml:31:56</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="go">   |</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="go">29 |       uses: azure/powershell@whatever</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="go">   |       ------------------------------- action accepts arbitrary code</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="go">30 |       with:</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="go">31 |         inlineScript: Get-AzVM -ResourceGroupName &quot;${{ inputs.expandme }}&quot;</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="go">   |         ------------ via this input                    ^^^^^^^^^^^^^^^ may expand into attacker-controllable code</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="go">   |</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="go">   = note: audit confidence → High</span>
+</span></code></pre></div>
+<p>This output will be colorized by default when sent to a supporting terminal and
+uncolorized by default when piped to another program. Users can also explicitly
+disable output colorization by setting <code>NO_COLOR=1</code> in their environment.</p>
+<p>This format can also be explicitly selected with <code>--format=plain</code>.</p>
+<h4 id="audit-documentation-links">Audit documentation links<a class="headerlink" href="#audit-documentation-links" title="Permanent link">🔗</a></h4>
+<p>By default, <code>zizmor</code> includes links to relevant documentation pages
+for each finding in its plain output format. These links are provided via
+<a href="https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda">OSC 8</a>
+hyperlinks, which are supported by many modern terminal emulators.</p>
+<p>For example, in the output above, <code>template-injection</code> within
+<code>error[template-injection]: ...</code> is a clickable link that takes you to
+the <a href=".././audits#template-injection">template-injection</a> audit documentation.</p>
+<p>In addition to these OSC 8 links, <code>zizmor</code> also includes the full URL
+as part of each finding <em>if</em> it detects a non-terminal output <em>or</em>
+a CI environment (e.g. GitHub Actions).</p>
+<p>To make this behavior explicir, users can supply the <code>--show-audit-urls</code>
+option:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># always show audit documentation URLs, even if output is to a terminal</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>zizmor<span class="w"> </span>--show-audit-urls<span class="o">=</span>always<span class="w"> </span>...
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># never show audit documentation URLs</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>zizmor<span class="w"> </span>--show-audit-urls<span class="o">=</span>never<span class="w"> </span>...
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>--show-audit-urls=...</code> is available in <code>v1.19.0</code> and later.</p>
+</div>
+<h4 id="color-customization">Color customization<a class="headerlink" href="#color-customization" title="Permanent link">🔗</a></h4>
+<p>When invoked from a terminal, <code>zizmor</code> will attempt to enrich its output
+with ANSI colors.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>--color</code> is available in <code>v1.5.0</code> and later.</p>
+</div>
+<p>Some users may prefer to explicitly enable or disable this behavior. For
+example, GitHub Actions is not a terminal but it does support ANSI colors,
+so enabling colors in GitHub Actions can make logs more readable.</p>
+<p>To explicitly control <code>zizmor</code>'s colorization behavior, use the
+<code>--color</code> option:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># force colorization</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>zizmor<span class="w"> </span>--color<span class="o">=</span>always<span class="w"> </span>...
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1"># force no colorization</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>zizmor<span class="w"> </span>--color<span class="o">=</span>never<span class="w"> </span>...
+</span></code></pre></div>
+<p><code>zizmor</code> also respects various environment variables for colorization:</p>
+<ul>
+<li><a href="https://no-color.org/"><code>NO_COLOR</code></a>: if set to any value, disables colorization</li>
+<li><a href="https://force-color.org/"><code>FORCE_COLOR</code></a>: if set to any value, enables colorization</li>
+<li><a href="https://bixense.com/clicolors/"><code>CLICOLOR_FORCE</code></a>: if set to any value, enables colorization</li>
+</ul>
+<h3 id="json">JSON<a class="headerlink" href="#json" title="Permanent link">🔗</a></h3>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The JSON format is versioned, and <code>--format=json</code> is an alias for the
+current version.</p>
+<p>The current version of the JSON format is <code>v1</code>. You can use
+<code>--format=json-v1</code> to explicitly select the current version.</p>
+<p>The following compatibility policy is used for JSON format versions:</p>
+<ol>
+<li>The current version of the format is always aliased as <code>json</code>.</li>
+<li>When a new version of the JSON format is added, <code>--format=json</code>
+   will show a deprecation warning, and will transition to the new version
+   with the next major release.</li>
+<li>When a new version of the JSON format is added, explicit uses of the
+   old version will show a deprecation warning.</li>
+<li>The old version will be removed in the <em>subsequent</em> major release
+   (i.e., the major release after the one that transitions the <code>json</code> alias).</li>
+</ol>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><code>--format=json-v1</code> is available in <code>v1.6.0</code> and later.</p>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><code>--format=json-v1</code> uses 0-based line numbering, where line numbers are
+denoted by the key <code>row</code>. This is as opposed to <code>--format=plain</code> and <code>--format=SARIF</code>,
+where line numbers are 1-based.</p>
+</div>
+<p>With <code>--format=json</code>, <code>zizmor</code> will produce a flat array of findings in
+JSON format:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>zizmor<span class="w"> </span>--format<span class="o">=</span>json<span class="w"> </span>.<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>.<span class="o">[</span><span class="m">0</span><span class="o">]</span>
+</span></code></pre></div>
+<details class="example">
+<summary>Example output</summary>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">{</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">&quot;ident&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;template-injection&quot;</span><span class="p">,</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="nt">&quot;desc&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;code injection via template expansion&quot;</span><span class="p">,</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://docs.zizmor.sh/audits/#template-injection&quot;</span><span class="p">,</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="nt">&quot;determinations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="nt">&quot;confidence&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;High&quot;</span><span class="p">,</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="nt">&quot;severity&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;High&quot;</span><span class="p">,</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="nt">&quot;persona&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Regular&quot;</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">  </span><span class="p">},</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">  </span><span class="nt">&quot;locations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">    </span><span class="p">{</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">      </span><span class="nt">&quot;symbolic&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">        </span><span class="nt">&quot;key&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">          </span><span class="nt">&quot;Local&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">            </span><span class="nt">&quot;verbatim_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./.github/workflows/ci.yml&quot;</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="w">          </span><span class="p">}</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">        </span><span class="p">},</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">        </span><span class="nt">&quot;annotation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;this step&quot;</span><span class="p">,</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="w">        </span><span class="nt">&quot;route&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="w">          </span><span class="nt">&quot;route&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="w">              </span><span class="nt">&quot;Key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;jobs&quot;</span>
+</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-25"><a id="__codelineno-10-25" name="__codelineno-10-25" href="#__codelineno-10-25"></a><span class="w">              </span><span class="nt">&quot;Key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;greet&quot;</span>
+</span><span id="__span-10-26"><a id="__codelineno-10-26" name="__codelineno-10-26" href="#__codelineno-10-26"></a><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-10-27"><a id="__codelineno-10-27" name="__codelineno-10-27" href="#__codelineno-10-27"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-28"><a id="__codelineno-10-28" name="__codelineno-10-28" href="#__codelineno-10-28"></a><span class="w">              </span><span class="nt">&quot;Key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;steps&quot;</span>
+</span><span id="__span-10-29"><a id="__codelineno-10-29" name="__codelineno-10-29" href="#__codelineno-10-29"></a><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-10-30"><a id="__codelineno-10-30" name="__codelineno-10-30" href="#__codelineno-10-30"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-31"><a id="__codelineno-10-31" name="__codelineno-10-31" href="#__codelineno-10-31"></a><span class="w">              </span><span class="nt">&quot;Index&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+</span><span id="__span-10-32"><a id="__codelineno-10-32" name="__codelineno-10-32" href="#__codelineno-10-32"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-10-33"><a id="__codelineno-10-33" name="__codelineno-10-33" href="#__codelineno-10-33"></a><span class="w">          </span><span class="p">]</span>
+</span><span id="__span-10-34"><a id="__codelineno-10-34" name="__codelineno-10-34" href="#__codelineno-10-34"></a><span class="w">        </span><span class="p">},</span>
+</span><span id="__span-10-35"><a id="__codelineno-10-35" name="__codelineno-10-35" href="#__codelineno-10-35"></a><span class="w">        </span><span class="nt">&quot;feature_kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Normal&quot;</span><span class="p">,</span>
+</span><span id="__span-10-36"><a id="__codelineno-10-36" name="__codelineno-10-36" href="#__codelineno-10-36"></a><span class="w">        </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Hidden&quot;</span>
+</span><span id="__span-10-37"><a id="__codelineno-10-37" name="__codelineno-10-37" href="#__codelineno-10-37"></a><span class="w">      </span><span class="p">},</span>
+</span><span id="__span-10-38"><a id="__codelineno-10-38" name="__codelineno-10-38" href="#__codelineno-10-38"></a><span class="w">      </span><span class="nt">&quot;concrete&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-39"><a id="__codelineno-10-39" name="__codelineno-10-39" href="#__codelineno-10-39"></a><span class="w">        </span><span class="nt">&quot;location&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-40"><a id="__codelineno-10-40" name="__codelineno-10-40" href="#__codelineno-10-40"></a><span class="w">          </span><span class="nt">&quot;start_point&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-41"><a id="__codelineno-10-41" name="__codelineno-10-41" href="#__codelineno-10-41"></a><span class="w">            </span><span class="nt">&quot;row&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+</span><span id="__span-10-42"><a id="__codelineno-10-42" name="__codelineno-10-42" href="#__codelineno-10-42"></a><span class="w">            </span><span class="nt">&quot;column&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span>
+</span><span id="__span-10-43"><a id="__codelineno-10-43" name="__codelineno-10-43" href="#__codelineno-10-43"></a><span class="w">          </span><span class="p">},</span>
+</span><span id="__span-10-44"><a id="__codelineno-10-44" name="__codelineno-10-44" href="#__codelineno-10-44"></a><span class="w">          </span><span class="nt">&quot;end_point&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-45"><a id="__codelineno-10-45" name="__codelineno-10-45" href="#__codelineno-10-45"></a><span class="w">            </span><span class="nt">&quot;row&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
+</span><span id="__span-10-46"><a id="__codelineno-10-46" name="__codelineno-10-46" href="#__codelineno-10-46"></a><span class="w">            </span><span class="nt">&quot;column&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+</span><span id="__span-10-47"><a id="__codelineno-10-47" name="__codelineno-10-47" href="#__codelineno-10-47"></a><span class="w">          </span><span class="p">},</span>
+</span><span id="__span-10-48"><a id="__codelineno-10-48" name="__codelineno-10-48" href="#__codelineno-10-48"></a><span class="w">          </span><span class="nt">&quot;offset_span&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-49"><a id="__codelineno-10-49" name="__codelineno-10-49" href="#__codelineno-10-49"></a><span class="w">            </span><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">86</span><span class="p">,</span>
+</span><span id="__span-10-50"><a id="__codelineno-10-50" name="__codelineno-10-50" href="#__codelineno-10-50"></a><span class="w">            </span><span class="nt">&quot;end&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">136</span>
+</span><span id="__span-10-51"><a id="__codelineno-10-51" name="__codelineno-10-51" href="#__codelineno-10-51"></a><span class="w">          </span><span class="p">}</span>
+</span><span id="__span-10-52"><a id="__codelineno-10-52" name="__codelineno-10-52" href="#__codelineno-10-52"></a><span class="w">        </span><span class="p">},</span>
+</span><span id="__span-10-53"><a id="__codelineno-10-53" name="__codelineno-10-53" href="#__codelineno-10-53"></a><span class="w">        </span><span class="nt">&quot;feature&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;run: echo \&quot;Hello ${{ github.event.issue.title }}\&quot;\n&quot;</span><span class="p">,</span>
+</span><span id="__span-10-54"><a id="__codelineno-10-54" name="__codelineno-10-54" href="#__codelineno-10-54"></a><span class="w">        </span><span class="nt">&quot;comments&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+</span><span id="__span-10-55"><a id="__codelineno-10-55" name="__codelineno-10-55" href="#__codelineno-10-55"></a><span class="w">      </span><span class="p">}</span>
+</span><span id="__span-10-56"><a id="__codelineno-10-56" name="__codelineno-10-56" href="#__codelineno-10-56"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-10-57"><a id="__codelineno-10-57" name="__codelineno-10-57" href="#__codelineno-10-57"></a><span class="w">    </span><span class="p">{</span>
+</span><span id="__span-10-58"><a id="__codelineno-10-58" name="__codelineno-10-58" href="#__codelineno-10-58"></a><span class="w">      </span><span class="nt">&quot;symbolic&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-59"><a id="__codelineno-10-59" name="__codelineno-10-59" href="#__codelineno-10-59"></a><span class="w">        </span><span class="nt">&quot;key&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-60"><a id="__codelineno-10-60" name="__codelineno-10-60" href="#__codelineno-10-60"></a><span class="w">          </span><span class="nt">&quot;Local&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-61"><a id="__codelineno-10-61" name="__codelineno-10-61" href="#__codelineno-10-61"></a><span class="w">            </span><span class="nt">&quot;verbatim_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./.github/workflows/ci.yml&quot;</span>
+</span><span id="__span-10-62"><a id="__codelineno-10-62" name="__codelineno-10-62" href="#__codelineno-10-62"></a><span class="w">          </span><span class="p">}</span>
+</span><span id="__span-10-63"><a id="__codelineno-10-63" name="__codelineno-10-63" href="#__codelineno-10-63"></a><span class="w">        </span><span class="p">},</span>
+</span><span id="__span-10-64"><a id="__codelineno-10-64" name="__codelineno-10-64" href="#__codelineno-10-64"></a><span class="w">        </span><span class="nt">&quot;annotation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;may expand into attacker-controllable code&quot;</span><span class="p">,</span>
+</span><span id="__span-10-65"><a id="__codelineno-10-65" name="__codelineno-10-65" href="#__codelineno-10-65"></a><span class="w">        </span><span class="nt">&quot;route&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-66"><a id="__codelineno-10-66" name="__codelineno-10-66" href="#__codelineno-10-66"></a><span class="w">          </span><span class="nt">&quot;route&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-10-67"><a id="__codelineno-10-67" name="__codelineno-10-67" href="#__codelineno-10-67"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-68"><a id="__codelineno-10-68" name="__codelineno-10-68" href="#__codelineno-10-68"></a><span class="w">              </span><span class="nt">&quot;Key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;jobs&quot;</span>
+</span><span id="__span-10-69"><a id="__codelineno-10-69" name="__codelineno-10-69" href="#__codelineno-10-69"></a><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-10-70"><a id="__codelineno-10-70" name="__codelineno-10-70" href="#__codelineno-10-70"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-71"><a id="__codelineno-10-71" name="__codelineno-10-71" href="#__codelineno-10-71"></a><span class="w">              </span><span class="nt">&quot;Key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;greet&quot;</span>
+</span><span id="__span-10-72"><a id="__codelineno-10-72" name="__codelineno-10-72" href="#__codelineno-10-72"></a><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-10-73"><a id="__codelineno-10-73" name="__codelineno-10-73" href="#__codelineno-10-73"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-74"><a id="__codelineno-10-74" name="__codelineno-10-74" href="#__codelineno-10-74"></a><span class="w">              </span><span class="nt">&quot;Key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;steps&quot;</span>
+</span><span id="__span-10-75"><a id="__codelineno-10-75" name="__codelineno-10-75" href="#__codelineno-10-75"></a><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-10-76"><a id="__codelineno-10-76" name="__codelineno-10-76" href="#__codelineno-10-76"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-77"><a id="__codelineno-10-77" name="__codelineno-10-77" href="#__codelineno-10-77"></a><span class="w">              </span><span class="nt">&quot;Index&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+</span><span id="__span-10-78"><a id="__codelineno-10-78" name="__codelineno-10-78" href="#__codelineno-10-78"></a><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-10-79"><a id="__codelineno-10-79" name="__codelineno-10-79" href="#__codelineno-10-79"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-80"><a id="__codelineno-10-80" name="__codelineno-10-80" href="#__codelineno-10-80"></a><span class="w">              </span><span class="nt">&quot;Key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;run&quot;</span>
+</span><span id="__span-10-81"><a id="__codelineno-10-81" name="__codelineno-10-81" href="#__codelineno-10-81"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-10-82"><a id="__codelineno-10-82" name="__codelineno-10-82" href="#__codelineno-10-82"></a><span class="w">          </span><span class="p">]</span>
+</span><span id="__span-10-83"><a id="__codelineno-10-83" name="__codelineno-10-83" href="#__codelineno-10-83"></a><span class="w">        </span><span class="p">},</span>
+</span><span id="__span-10-84"><a id="__codelineno-10-84" name="__codelineno-10-84" href="#__codelineno-10-84"></a><span class="w">        </span><span class="nt">&quot;feature_kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-85"><a id="__codelineno-10-85" name="__codelineno-10-85" href="#__codelineno-10-85"></a><span class="w">          </span><span class="nt">&quot;Subfeature&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-86"><a id="__codelineno-10-86" name="__codelineno-10-86" href="#__codelineno-10-86"></a><span class="w">            </span><span class="nt">&quot;after&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span>
+</span><span id="__span-10-87"><a id="__codelineno-10-87" name="__codelineno-10-87" href="#__codelineno-10-87"></a><span class="w">            </span><span class="nt">&quot;fragment&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-88"><a id="__codelineno-10-88" name="__codelineno-10-88" href="#__codelineno-10-88"></a><span class="w">              </span><span class="nt">&quot;Raw&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;github.event.issue.title&quot;</span>
+</span><span id="__span-10-89"><a id="__codelineno-10-89" name="__codelineno-10-89" href="#__codelineno-10-89"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-10-90"><a id="__codelineno-10-90" name="__codelineno-10-90" href="#__codelineno-10-90"></a><span class="w">          </span><span class="p">}</span>
+</span><span id="__span-10-91"><a id="__codelineno-10-91" name="__codelineno-10-91" href="#__codelineno-10-91"></a><span class="w">        </span><span class="p">},</span>
+</span><span id="__span-10-92"><a id="__codelineno-10-92" name="__codelineno-10-92" href="#__codelineno-10-92"></a><span class="w">        </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Primary&quot;</span>
+</span><span id="__span-10-93"><a id="__codelineno-10-93" name="__codelineno-10-93" href="#__codelineno-10-93"></a><span class="w">      </span><span class="p">},</span>
+</span><span id="__span-10-94"><a id="__codelineno-10-94" name="__codelineno-10-94" href="#__codelineno-10-94"></a><span class="w">      </span><span class="nt">&quot;concrete&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-95"><a id="__codelineno-10-95" name="__codelineno-10-95" href="#__codelineno-10-95"></a><span class="w">        </span><span class="nt">&quot;location&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-96"><a id="__codelineno-10-96" name="__codelineno-10-96" href="#__codelineno-10-96"></a><span class="w">          </span><span class="nt">&quot;start_point&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-97"><a id="__codelineno-10-97" name="__codelineno-10-97" href="#__codelineno-10-97"></a><span class="w">            </span><span class="nt">&quot;row&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+</span><span id="__span-10-98"><a id="__codelineno-10-98" name="__codelineno-10-98" href="#__codelineno-10-98"></a><span class="w">            </span><span class="nt">&quot;column&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">29</span>
+</span><span id="__span-10-99"><a id="__codelineno-10-99" name="__codelineno-10-99" href="#__codelineno-10-99"></a><span class="w">          </span><span class="p">},</span>
+</span><span id="__span-10-100"><a id="__codelineno-10-100" name="__codelineno-10-100" href="#__codelineno-10-100"></a><span class="w">          </span><span class="nt">&quot;end_point&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-101"><a id="__codelineno-10-101" name="__codelineno-10-101" href="#__codelineno-10-101"></a><span class="w">            </span><span class="nt">&quot;row&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+</span><span id="__span-10-102"><a id="__codelineno-10-102" name="__codelineno-10-102" href="#__codelineno-10-102"></a><span class="w">            </span><span class="nt">&quot;column&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">53</span>
+</span><span id="__span-10-103"><a id="__codelineno-10-103" name="__codelineno-10-103" href="#__codelineno-10-103"></a><span class="w">          </span><span class="p">},</span>
+</span><span id="__span-10-104"><a id="__codelineno-10-104" name="__codelineno-10-104" href="#__codelineno-10-104"></a><span class="w">          </span><span class="nt">&quot;offset_span&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-105"><a id="__codelineno-10-105" name="__codelineno-10-105" href="#__codelineno-10-105"></a><span class="w">            </span><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">107</span><span class="p">,</span>
+</span><span id="__span-10-106"><a id="__codelineno-10-106" name="__codelineno-10-106" href="#__codelineno-10-106"></a><span class="w">            </span><span class="nt">&quot;end&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">131</span>
+</span><span id="__span-10-107"><a id="__codelineno-10-107" name="__codelineno-10-107" href="#__codelineno-10-107"></a><span class="w">          </span><span class="p">}</span>
+</span><span id="__span-10-108"><a id="__codelineno-10-108" name="__codelineno-10-108" href="#__codelineno-10-108"></a><span class="w">        </span><span class="p">},</span>
+</span><span id="__span-10-109"><a id="__codelineno-10-109" name="__codelineno-10-109" href="#__codelineno-10-109"></a><span class="w">        </span><span class="nt">&quot;feature&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;echo \&quot;Hello ${{ github.event.issue.title }}\&quot;&quot;</span><span class="p">,</span>
+</span><span id="__span-10-110"><a id="__codelineno-10-110" name="__codelineno-10-110" href="#__codelineno-10-110"></a><span class="w">        </span><span class="nt">&quot;comments&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+</span><span id="__span-10-111"><a id="__codelineno-10-111" name="__codelineno-10-111" href="#__codelineno-10-111"></a><span class="w">      </span><span class="p">}</span>
+</span><span id="__span-10-112"><a id="__codelineno-10-112" name="__codelineno-10-112" href="#__codelineno-10-112"></a><span class="w">    </span><span class="p">},</span>
+</span><span id="__span-10-113"><a id="__codelineno-10-113" name="__codelineno-10-113" href="#__codelineno-10-113"></a><span class="w">    </span><span class="p">{</span>
+</span><span id="__span-10-114"><a id="__codelineno-10-114" name="__codelineno-10-114" href="#__codelineno-10-114"></a><span class="w">      </span><span class="nt">&quot;symbolic&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-115"><a id="__codelineno-10-115" name="__codelineno-10-115" href="#__codelineno-10-115"></a><span class="w">        </span><span class="nt">&quot;key&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-116"><a id="__codelineno-10-116" name="__codelineno-10-116" href="#__codelineno-10-116"></a><span class="w">          </span><span class="nt">&quot;Local&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-117"><a id="__codelineno-10-117" name="__codelineno-10-117" href="#__codelineno-10-117"></a><span class="w">            </span><span class="nt">&quot;verbatim_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./.github/workflows/ci.yml&quot;</span>
+</span><span id="__span-10-118"><a id="__codelineno-10-118" name="__codelineno-10-118" href="#__codelineno-10-118"></a><span class="w">          </span><span class="p">}</span>
+</span><span id="__span-10-119"><a id="__codelineno-10-119" name="__codelineno-10-119" href="#__codelineno-10-119"></a><span class="w">        </span><span class="p">},</span>
+</span><span id="__span-10-120"><a id="__codelineno-10-120" name="__codelineno-10-120" href="#__codelineno-10-120"></a><span class="w">        </span><span class="nt">&quot;annotation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;this run block&quot;</span><span class="p">,</span>
+</span><span id="__span-10-121"><a id="__codelineno-10-121" name="__codelineno-10-121" href="#__codelineno-10-121"></a><span class="w">        </span><span class="nt">&quot;route&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-122"><a id="__codelineno-10-122" name="__codelineno-10-122" href="#__codelineno-10-122"></a><span class="w">          </span><span class="nt">&quot;route&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-10-123"><a id="__codelineno-10-123" name="__codelineno-10-123" href="#__codelineno-10-123"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-124"><a id="__codelineno-10-124" name="__codelineno-10-124" href="#__codelineno-10-124"></a><span class="w">              </span><span class="nt">&quot;Key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;jobs&quot;</span>
+</span><span id="__span-10-125"><a id="__codelineno-10-125" name="__codelineno-10-125" href="#__codelineno-10-125"></a><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-10-126"><a id="__codelineno-10-126" name="__codelineno-10-126" href="#__codelineno-10-126"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-127"><a id="__codelineno-10-127" name="__codelineno-10-127" href="#__codelineno-10-127"></a><span class="w">              </span><span class="nt">&quot;Key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;greet&quot;</span>
+</span><span id="__span-10-128"><a id="__codelineno-10-128" name="__codelineno-10-128" href="#__codelineno-10-128"></a><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-10-129"><a id="__codelineno-10-129" name="__codelineno-10-129" href="#__codelineno-10-129"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-130"><a id="__codelineno-10-130" name="__codelineno-10-130" href="#__codelineno-10-130"></a><span class="w">              </span><span class="nt">&quot;Key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;steps&quot;</span>
+</span><span id="__span-10-131"><a id="__codelineno-10-131" name="__codelineno-10-131" href="#__codelineno-10-131"></a><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-10-132"><a id="__codelineno-10-132" name="__codelineno-10-132" href="#__codelineno-10-132"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-133"><a id="__codelineno-10-133" name="__codelineno-10-133" href="#__codelineno-10-133"></a><span class="w">              </span><span class="nt">&quot;Index&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+</span><span id="__span-10-134"><a id="__codelineno-10-134" name="__codelineno-10-134" href="#__codelineno-10-134"></a><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-10-135"><a id="__codelineno-10-135" name="__codelineno-10-135" href="#__codelineno-10-135"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-10-136"><a id="__codelineno-10-136" name="__codelineno-10-136" href="#__codelineno-10-136"></a><span class="w">              </span><span class="nt">&quot;Key&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;run&quot;</span>
+</span><span id="__span-10-137"><a id="__codelineno-10-137" name="__codelineno-10-137" href="#__codelineno-10-137"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-10-138"><a id="__codelineno-10-138" name="__codelineno-10-138" href="#__codelineno-10-138"></a><span class="w">          </span><span class="p">]</span>
+</span><span id="__span-10-139"><a id="__codelineno-10-139" name="__codelineno-10-139" href="#__codelineno-10-139"></a><span class="w">        </span><span class="p">},</span>
+</span><span id="__span-10-140"><a id="__codelineno-10-140" name="__codelineno-10-140" href="#__codelineno-10-140"></a><span class="w">        </span><span class="nt">&quot;feature_kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;KeyOnly&quot;</span><span class="p">,</span>
+</span><span id="__span-10-141"><a id="__codelineno-10-141" name="__codelineno-10-141" href="#__codelineno-10-141"></a><span class="w">        </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Related&quot;</span>
+</span><span id="__span-10-142"><a id="__codelineno-10-142" name="__codelineno-10-142" href="#__codelineno-10-142"></a><span class="w">      </span><span class="p">},</span>
+</span><span id="__span-10-143"><a id="__codelineno-10-143" name="__codelineno-10-143" href="#__codelineno-10-143"></a><span class="w">      </span><span class="nt">&quot;concrete&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-144"><a id="__codelineno-10-144" name="__codelineno-10-144" href="#__codelineno-10-144"></a><span class="w">        </span><span class="nt">&quot;location&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-145"><a id="__codelineno-10-145" name="__codelineno-10-145" href="#__codelineno-10-145"></a><span class="w">          </span><span class="nt">&quot;start_point&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-146"><a id="__codelineno-10-146" name="__codelineno-10-146" href="#__codelineno-10-146"></a><span class="w">            </span><span class="nt">&quot;row&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+</span><span id="__span-10-147"><a id="__codelineno-10-147" name="__codelineno-10-147" href="#__codelineno-10-147"></a><span class="w">            </span><span class="nt">&quot;column&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span>
+</span><span id="__span-10-148"><a id="__codelineno-10-148" name="__codelineno-10-148" href="#__codelineno-10-148"></a><span class="w">          </span><span class="p">},</span>
+</span><span id="__span-10-149"><a id="__codelineno-10-149" name="__codelineno-10-149" href="#__codelineno-10-149"></a><span class="w">          </span><span class="nt">&quot;end_point&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-150"><a id="__codelineno-10-150" name="__codelineno-10-150" href="#__codelineno-10-150"></a><span class="w">            </span><span class="nt">&quot;row&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+</span><span id="__span-10-151"><a id="__codelineno-10-151" name="__codelineno-10-151" href="#__codelineno-10-151"></a><span class="w">            </span><span class="nt">&quot;column&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span>
+</span><span id="__span-10-152"><a id="__codelineno-10-152" name="__codelineno-10-152" href="#__codelineno-10-152"></a><span class="w">          </span><span class="p">},</span>
+</span><span id="__span-10-153"><a id="__codelineno-10-153" name="__codelineno-10-153" href="#__codelineno-10-153"></a><span class="w">          </span><span class="nt">&quot;offset_span&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-154"><a id="__codelineno-10-154" name="__codelineno-10-154" href="#__codelineno-10-154"></a><span class="w">            </span><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">86</span><span class="p">,</span>
+</span><span id="__span-10-155"><a id="__codelineno-10-155" name="__codelineno-10-155" href="#__codelineno-10-155"></a><span class="w">            </span><span class="nt">&quot;end&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">89</span>
+</span><span id="__span-10-156"><a id="__codelineno-10-156" name="__codelineno-10-156" href="#__codelineno-10-156"></a><span class="w">          </span><span class="p">}</span>
+</span><span id="__span-10-157"><a id="__codelineno-10-157" name="__codelineno-10-157" href="#__codelineno-10-157"></a><span class="w">        </span><span class="p">},</span>
+</span><span id="__span-10-158"><a id="__codelineno-10-158" name="__codelineno-10-158" href="#__codelineno-10-158"></a><span class="w">        </span><span class="nt">&quot;feature&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;run&quot;</span><span class="p">,</span>
+</span><span id="__span-10-159"><a id="__codelineno-10-159" name="__codelineno-10-159" href="#__codelineno-10-159"></a><span class="w">        </span><span class="nt">&quot;comments&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+</span><span id="__span-10-160"><a id="__codelineno-10-160" name="__codelineno-10-160" href="#__codelineno-10-160"></a><span class="w">      </span><span class="p">}</span>
+</span><span id="__span-10-161"><a id="__codelineno-10-161" name="__codelineno-10-161" href="#__codelineno-10-161"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-10-162"><a id="__codelineno-10-162" name="__codelineno-10-162" href="#__codelineno-10-162"></a><span class="w">  </span><span class="p">],</span>
+</span><span id="__span-10-163"><a id="__codelineno-10-163" name="__codelineno-10-163" href="#__codelineno-10-163"></a><span class="w">  </span><span class="nt">&quot;ignored&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+</span><span id="__span-10-164"><a id="__codelineno-10-164" name="__codelineno-10-164" href="#__codelineno-10-164"></a><span class="w">  </span><span class="nt">&quot;fixes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-10-165"><a id="__codelineno-10-165" name="__codelineno-10-165" href="#__codelineno-10-165"></a><span class="w">    </span><span class="p">{</span>
+</span><span id="__span-10-166"><a id="__codelineno-10-166" name="__codelineno-10-166" href="#__codelineno-10-166"></a><span class="w">      </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;replace expression with environment variable&quot;</span><span class="p">,</span>
+</span><span id="__span-10-167"><a id="__codelineno-10-167" name="__codelineno-10-167" href="#__codelineno-10-167"></a><span class="w">      </span><span class="nt">&quot;key&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-168"><a id="__codelineno-10-168" name="__codelineno-10-168" href="#__codelineno-10-168"></a><span class="w">        </span><span class="nt">&quot;Local&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-169"><a id="__codelineno-10-169" name="__codelineno-10-169" href="#__codelineno-10-169"></a><span class="w">          </span><span class="nt">&quot;verbatim_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./.github/workflows/ci.yml&quot;</span>
+</span><span id="__span-10-170"><a id="__codelineno-10-170" name="__codelineno-10-170" href="#__codelineno-10-170"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-10-171"><a id="__codelineno-10-171" name="__codelineno-10-171" href="#__codelineno-10-171"></a><span class="w">      </span><span class="p">},</span>
+</span><span id="__span-10-172"><a id="__codelineno-10-172" name="__codelineno-10-172" href="#__codelineno-10-172"></a><span class="w">      </span><span class="nt">&quot;disposition&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;unsafe&quot;</span>
+</span><span id="__span-10-173"><a id="__codelineno-10-173" name="__codelineno-10-173" href="#__codelineno-10-173"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-10-174"><a id="__codelineno-10-174" name="__codelineno-10-174" href="#__codelineno-10-174"></a><span class="w">  </span><span class="p">]</span>
+</span><span id="__span-10-175"><a id="__codelineno-10-175" name="__codelineno-10-175" href="#__codelineno-10-175"></a><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<h3 id="sarif"><abbr title="Static Analysis Results Interchange Format">SARIF</abbr><a class="headerlink" href="#sarif" title="Permanent link">🔗</a></h3>
+<p><code>zizmor</code> supports <abbr title="Static Analysis Results Interchange Format">SARIF</abbr> via <code>--format=sarif</code>.
+<abbr title="Static Analysis Results Interchange Format">SARIF</abbr> is a JSON-based standard for representing static analysis results.</p>
+<p>See <a href=".././integrations/#github-actions">Integration - GitHub Actions</a> for
+information on using <code>zizmor</code> with GitHub's Advanced Security
+functionality via GitHub Actions.</p>
+<h3 id="github-annotations">GitHub Annotations<a class="headerlink" href="#github-annotations" title="Permanent link">🔗</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>--format=github</code> is available in <code>v1.6.0</code> and later.</p>
+</div>
+<p><code>zizmor</code> supports GitHub annotations via <code>--format=github</code>.</p>
+<p>See <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands">Workflow Commands for GitHub Actions</a> for additional information about
+annotations.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>GitHub annotations come with significant limitations: a single CI step
+can only render 10 annotations at a time.</p>
+<p>If your <code>zizmor</code> run produces more than 10 findings, only the first 10 will
+be rendered; all subsequent findings will be logged in the actions log but
+<strong>will not be rendered</strong> as annotations.</p>
+<p>See <a class="magiclink magiclink-github magiclink-discussion" href="https://github.com/orgs/community/discussions/26680" title="GitHub Discussion: orgs/community #26680">orgs/community#26680</a> and <a class="magiclink magiclink-github magiclink-discussion" href="https://github.com/orgs/community/discussions/68471" title="GitHub Discussion: orgs/community #68471">orgs/community#68471</a> for additional
+information.</p>
+</div>
+<h2 id="exit-codes">Exit codes<a class="headerlink" href="#exit-codes" title="Permanent link">🔗</a></h2>
+<p><code>zizmor</code> will exit with a variety of exit codes, depending on how
+you invoke it and what happens during the run. In general:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Successful audit; no findings to report (or <abbr title="Static Analysis Results Interchange Format">SARIF</abbr> mode enabled).</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Error during audit; consult output.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Argument parsing failure; consult output.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>No inputs were collected.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>One or more findings found; highest finding is "informational" level.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>One or more findings found; highest finding is "low" level.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>One or more findings found; highest finding is "medium" level.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>One or more findings found; highest finding is "high" level.</td>
+</tr>
+</tbody>
+</table>
+<p>All other exit codes are currently reserved.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Exit code <code>3</code> is available in <code>v1.21.0</code> and later. Versions before this
+do not assign any special meaning to exit code <code>3</code>.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Removal</p>
+<p>Versions of zizmor prior to <code>v1.14.0</code> used exit code <code>10</code> to indicate
+the highest finding having "unknown" severity. This exit code is
+no longer used as of <code>v1.14.0</code>.</p>
+</div>
+<p>Beyond this general table, the following modes of operation also
+change the exit code behavior:</p>
+<ul>
+<li>If you run with <code>--no-exit-codes</code>, <code>zizmor</code> will <strong>not</strong> use exit codes 11
+  and above.</li>
+<li>
+<p>If you use <code>--format=sarif</code>, <code>zizmor</code> will <strong>not</strong> use exit codes 11 and
+  above.</p>
+<div class="admonition tip">
+<p class="admonition-title">Why?</p>
+<p>Because <abbr title="Static Analysis Results Interchange Format">SARIF</abbr> consumers generally don't expect <abbr title="Static Analysis Results Interchange Format">SARIF</abbr> producers
+(like <code>zizmor</code>) to exit with a non-zero code <em>except</em> in the case
+of an internal failure. <abbr title="Static Analysis Results Interchange Format">SARIF</abbr> consumers expect semantic results
+to be communicated within the <abbr title="Static Analysis Results Interchange Format">SARIF</abbr> itself.</p>
+</div>
+</li>
+<li>
+<p>If you run with <code>--fix</code> <em>and</em> all findings are successfully auto-fixed,
+  <code>zizmor</code> will <strong>not</strong> use exit codes 11 and above.</p>
+<div class="admonition tip">
+<p class="admonition-title">Why?</p>
+<p>Because the higher exit codes indicate that action needs to be taken,
+but a successful application of all fixes means that no action
+is required.</p>
+</div>
+</li>
+</ul>
+<h2 id="using-personas">Using personas<a class="headerlink" href="#using-personas" title="Permanent link">🔗</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><code>--persona=...</code> is available in <code>v0.7.0</code> and later.</p>
+</div>
+<p><code>zizmor</code> comes with three pre-defined "personas," which dictate how
+sensitive <code>zizmor</code>'s analyses are:</p>
+<ul>
+<li>
+<p>The <em>regular persona</em>: the user wants high-signal, low-noise, actionable
+  security findings. This persona is best for ordinary local use as well as use
+  in most <abbr title="Continuous Integration / Continuous Deployment">CI/CD</abbr> setups, which is why it's the default.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This persona can be made explicit with <code>--persona=regular</code>,
+although this is not required.</p>
+</div>
+</li>
+<li>
+<p>The <em>pedantic persona</em>, enabled with <code>--persona=pedantic</code>: the user wants
+  <em>code smells</em> in addition to regular, actionable security findings.</p>
+<p>This persona is ideal for finding things that are a good idea
+to clean up or resolve, but are likely not immediately actionable
+security findings (or are actionable, but suggest a intentional
+security decision by the workflow/action author).</p>
+<p>For example, using the pedantic persona will flag the following
+with a <code>template-injection</code> finding, since it uses a template
+expansion in a <code class="language-yaml highlight"><span class="nt">run</span><span class="p">:</span></code> block, even though the expansion
+itself is not attacker-controllable:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="no">echo &quot;running with ${{ github.event_name }}&quot;</span>
+</span></code></pre></div>
+<p>produces:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="gp">$ </span>zizmor<span class="w"> </span>--pedantic<span class="w"> </span>example.yml
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="go"> help[template-injection]: code injection via template expansion</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="go">   --&gt; crates/zizmor/tests/integration/test-data/neutral.yml:22:34</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="go">   |</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="go">21 |       - run: |</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="go">   |         --- this run block</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="go">22 |           echo &quot;running with ${{ github.event_name }}&quot;</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="go">   |                                  ^^^^^^^^^^^^^^^^^ may expand into attacker-controllable code</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="go">   |</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="go">   = note: audit confidence → High</span>
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This persona can also be enabled with <code>--pedantic</code>, which is
+an alias for <code>--persona=pedantic</code>.</p>
+</div>
+</li>
+<li>
+<p>The <em>auditor persona</em>, enabled with <code>--persona=auditor</code>: the user wants
+  <em>everything</em> flagged by <code>zizmor</code>, including findings that are likely
+  to be false positives.</p>
+<p>This persona is ideal for security auditors and code reviewers, who
+want to go through <code>zizmor</code>'s findings manually with a fine-toothed comb.</p>
+</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Some audits, notably <a href=".././audits/#self-hosted-runner"><code>self-hosted-runner</code></a>,
+<em>only</em> produce auditor-level results. This is because these audits require
+runtime context that <code>zizmor</code> lacks access to by design, meaning that their
+results are always subject to false positives.</p>
+<p>For example, with the default persona:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="gp">$ </span>zizmor<span class="w"> </span>self-hosted.yml
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="go">🌈 completed self-hosted.yml</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="go">No findings to report. Good job! (1 suppressed)</span>
+</span></code></pre></div>
+<p>and with <code>--persona=auditor</code>:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="gp">$ </span>zizmor<span class="w"> </span>--persona<span class="o">=</span>auditor<span class="w"> </span>self-hosted.yml
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="go">warning[self-hosted-runner]: runs on a self-hosted runner</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="go">  --&gt; self-hosted.yml:13:5</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="go">   |</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="go">13 |     runs-on: [self-hosted, my-ubuntu-box]</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="go">   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ self-hosted runner used here</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="go">   |</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="go">   = note: audit confidence → High</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="go">1 finding: 0 informational, 0 low, 1 medium, 0 high</span>
+</span></code></pre></div>
+</div>
+<h2 id="auto-fixing-results">Auto-fixing results<a class="headerlink" href="#auto-fixing-results" title="Permanent link">🔗</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><code>--fix=[MODE]</code> is available in <code>v1.10.0</code> and later, and is
+considered stable as of <code>v1.15.0</code>.</p>
+</div>
+<p>Starting with <code>v1.10.0</code>, <code>zizmor</code> can automatically fix a subset of its findings.</p>
+<p>Auto-fixable findings are marked with an additional <code>note:</code> annotation
+beneath their body, e.g.:</p>
+<div class="language-console highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="go">error[template-injection]: code injection via template expansion</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="go">  --&gt; example.yml:18:36</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="go">   |</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="go">17 |       - run: |</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="go">   |         ^^^ this run block</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="go">18 |           echo &quot;doing a thing: ${{ inputs.test }}&quot;</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="go">   |                                    ^^^^^^^^^^^ may expand into attacker-controllable code</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="go">   |</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="go">   = note: audit confidence → High</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="hll"><span class="go">   = note: this finding has an auto-fix</span>
+</span></span></code></pre></div>
+<p>To attempt auto-fixes for <em>safe</em> fixes, you can use the <code>--fix</code> or
+<code>--fix=safe</code> option:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># these two are equivalent</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>zizmor<span class="w"> </span>--fix<span class="w"> </span>example.yml
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>zizmor<span class="w"> </span>--fix<span class="o">=</span>safe<span class="w"> </span>example.yml
+</span></code></pre></div>
+<h3 id="unsafe-fixes">Unsafe fixes<a class="headerlink" href="#unsafe-fixes" title="Permanent link">🔗</a></h3>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Unsafe fixes <strong>must</strong> be manually reviewed for semantic correctness.</p>
+</div>
+<p>By default, <code>--fix</code> will only apply <em>safe</em> fixes, i.e. fixes that are
+safe to apply with minimal human oversight due to their low breakage risk.</p>
+<p>Not all changes are safe, however, and <code>zizmor</code> offers <em>unsafe</em> fixes
+for some findings as well. These fixes are <em>often</em> correct, but require
+human review.</p>
+<p>To apply <em>unsafe</em> fixes, you can either use <code>--fix=all</code> (to enable both
+safe and unsafe fixes) or <code>--fix=unsafe-only</code> (to enable only unsafe fixes):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>zizmor<span class="w"> </span>--fix<span class="o">=</span>all<span class="w"> </span>example.yml
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>zizmor<span class="w"> </span>--fix<span class="o">=</span>unsafe-only<span class="w"> </span>example.yml
+</span></code></pre></div>
+<h3 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">🔗</a></h3>
+<p><code>zizmor</code>'s auto-fix mode has several limitations that are important
+to keep in mind:</p>
+<ul>
+<li><strong>In-place modification</strong>: <code>--fix=[MODE]</code> modifies fixable inputs
+  in-place, meaning that the original files will be modified.</li>
+<li><strong>No remote fixes</strong>: as a corollary to the above, <code>--fix=[MODE]</code>
+  does not support remote inputs (e.g. <code>zizmor example/example</code>).</li>
+<li><strong>Format preservation</strong>: <code>--fix=[MODE]</code> attempts to preserve
+  the original format of the input files, including exact indentation
+  and comments. However, this is ultimately a heuristic, and
+  some patches may not match the file's exact style.</li>
+<li><strong>Online access</strong>: some fixes may require online access, even if their
+  parent audit doesn't. For example, <a href=".././audits/#unpinned-uses">unpinned-uses</a>
+  doesn't require online access to <em>detect</em> unpinned uses, but it does
+  require online access (and a GitHub token) to fetch the latest commit
+  SHA for pinning.</li>
+</ul>
+<h2 id="filtering-results">Filtering results<a class="headerlink" href="#filtering-results" title="Permanent link">🔗</a></h2>
+<p>There are two straightforward ways to filter <code>zizmor</code>'s results:</p>
+<ol>
+<li>
+<p>If all you need is severity or confidence filtering (e.g. "I want only
+   medium-severity and/or medium-confidence and above results"), then you can use
+   the <code>--min-severity</code> and <code>--min-confidence</code> flags:</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><code>--min-severity</code> and <code>--min-confidence</code> are available in <code>v0.6.0</code> and later.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Deprecation</p>
+<p><code>--min-severity=unknown</code> and <code>--min-confidence=unknown</code> are
+<strong>deprecated</strong> as of <code>v1.14.0</code> and will be removed in a future release.
+Users should omit these entirely, as they were no-ops even prior to
+deprecation.</p>
+</div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c1"># filter informational, and low findings with low confidence</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>zizmor<span class="w"> </span>--min-severity<span class="o">=</span>medium<span class="w"> </span>--min-confidence<span class="o">=</span>medium<span class="w"> </span>...
+</span></code></pre></div>
+</li>
+<li>
+<p>If you need more advanced filtering (with nontrivial conditions or
+   state considerations), then consider using <code>--format=json</code> and using
+   <code>jq</code> (or a script) to perform your filtering.</p>
+<p>As a starting point, here's how you can use <code>jq</code> to filter <code>zizmor</code>'s
+ JSON output to only results that are marked as "high confidence":</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>zizmor<span class="w"> </span>--format<span class="o">=</span>json-v1<span class="w"> </span>...<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">&#39;map(select(.determinations.confidence == &quot;High&quot;))&#39;</span>
+</span></code></pre></div>
+</li>
+</ol>
+<h2 id="ignoring-results">Ignoring results<a class="headerlink" href="#ignoring-results" title="Permanent link">🔗</a></h2>
+<p><code>zizmor</code>'s defaults are not always 100% right for every possible use case.</p>
+<p>If you find that <code>zizmor</code> produces findings that aren't right for you
+(and <strong>aren't</strong> false positives, which should be reported!), then you can
+choose to <em>selectively ignore</em> results via either special ignore comments
+<em>or</em> a <code>zizmor.yml</code> configuration file.</p>
+<h3 id="with-comments">With comments<a class="headerlink" href="#with-comments" title="Permanent link">🔗</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Ignore comment support was added in <code>v0.6.0</code>.</p>
+</div>
+<p>Findings can be ignored inline with <code># zizmor: ignore[rulename]</code> comments.
+This is ideal for one-off ignores, where a whole <code>zizmor.yml</code> configuration
+file would be too heavyweight.</p>
+<p>Multiple different audits can be ignored with a single comment by
+separating each rule with a comma, e.g.
+<code># zizmor: ignore[artipacked,ref-confusion]</code>.</p>
+<p>To ignore a single <code>template-injection</code> finding:</p>
+<div class="language-yaml highlight"><span class="filename">example.yml</span><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span><span class="w"> </span><span class="c1"># zizmor: ignore[template-injection]</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">  </span><span class="no">echo &quot;${{ github.event.issue.title }}&quot;</span>
+</span></code></pre></div>
+<p>Ignore comments can also have a trailing explanation:</p>
+<div class="language-yaml highlight"><span class="filename">example.yml</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span><span class="w"> </span><span class="c1"># zizmor: ignore[template-injection] i promise this is safe</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">  </span><span class="no">echo &quot;${{ github.event.issue.title }}&quot;</span>
+</span></code></pre></div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>An ignore comment can be placed anywhere in any span identified by a finding,
+<strong>so long</strong> as it can be identified as a <abbr title="YAML Ain't Markup Language">YAML</abbr> comment. In particular,
+this means that you <strong>can't</strong> place an ignore comment in the middle of a string
+or a block literal. For example, the following does not work:</p>
+<div class="language-yaml highlight"><span class="filename">example.yml</span><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># this is not suppressed, since the comment is actually part of the string</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">  </span><span class="no">echo &quot;${{ github.event.issue.title }}&quot; # zizmor: ignore[template-injection]</span>
+</span></code></pre></div>
+<p>To fix this, you should place the ignore comment outside of the string,
+e.g. directly above it:</p>
+<div class="language-yaml highlight"><span class="filename">example.yml</span><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span><span class="w"> </span><span class="c1"># zizmor: ignore[template-injection]</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="no">echo &quot;${{ github.event.issue.title }}&quot;</span>
+</span></code></pre></div>
+</div>
+<h3 id="with-zizmoryml">With <code>zizmor.yml</code><a class="headerlink" href="#with-zizmoryml" title="Permanent link">🔗</a></h3>
+<p>When ignoring multiple findings (or entire files), a <code>zizmor.yml</code> configuration
+file is easier to maintain than one-off comments.</p>
+<p>Here's what a <code>zizmor.yml</code> file might look like:</p>
+<div class="language-yaml highlight"><span class="filename">zizmor.yml</span><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nt">rules</span><span class="p">:</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span><span class="nt">template-injection</span><span class="p">:</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">    </span><span class="nt">ignore</span><span class="p">:</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">safe.yml</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">somewhat-safe.yml:123</span>
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">one-exact-spot.yml:123:456</span>
+</span></code></pre></div>
+<p>Concretely, this <code>zizmor.yml</code> configuration declares three ignore rules,
+all for the <a href=".././audits/#template-injection"><code>template-injection</code></a> audit:</p>
+<ol>
+<li>Ignore all findings in <code>safe.yml</code>, regardless of line/column location</li>
+<li>Ignore <em>any</em> findings in <code>somewhat-safe.yml</code> that occur on line 123</li>
+<li>Ignore <em>one</em> finding in <code>one-exact-spot.yml</code> that occurs on line 123, column 456</li>
+</ol>
+<p>More generally, the filename ignore syntax is <code>workflow.yml:line:col</code>, where
+<code>line</code> and <code>col</code> are both optional and 1-based (meaning <code>foo.yml:1:1</code>
+is the start of the file, not <code>foo.yml:0:0</code>).</p>
+<p>To pass a configuration to <code>zizmor</code>, you can either place <code>zizmor.yml</code>
+somewhere where <code>zizmor</code> <a href=".././configuration/#discovery">will discover it</a>, or pass it explicitly via
+the <code>--config</code> argument. With <code>--config</code>, the file can be named anything:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>zizmor<span class="w"> </span>--config<span class="w"> </span>my-zizmor-config.yml<span class="w"> </span>/dir/to/audit
+</span></code></pre></div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>When using <code>--config</code>, only a single configuration file is used
+(instead of potentially discovering multiple configuration files,
+one per input source). As a result, using <code>--config</code> is
+<strong>generally not recommended</strong> unless auditing a single input source
+(file, directory, or remote repository).</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Starting with <code>v1.8.0</code>, you can use the <code>ZIZMOR_CONFIG</code> environment
+variable to specify a configuration file.</p>
+<p><code>ZIZMOR_CONFIG=my-config.yml</code> is equivalent to
+<code>--config my-config.yml</code>.</p>
+</div>
+<p>See <a href=".././configuration/#rules-id-ignore">Configuration: <code>rules.&lt;id&gt;.ignore</code></a> for
+more details on writing ignore rules.</p>
+<h3 id="disabling-ignores">Disabling ignores<a class="headerlink" href="#disabling-ignores" title="Permanent link">🔗</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><code>--no-ignores</code> is available in <code>v1.25.0</code> and later.</p>
+</div>
+<p>Sometimes it's useful to disable ignores entirely. For example, if you're
+reviewing a repository that someone else has previously triaged with <code>zizmor</code>,
+you may want to temporarily disable their ignore rules to get a more complete
+picture of the repository's security posture.</p>
+<p>To do this, you can pass <code>--no-ignores</code> during audits:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>zizmor<span class="w"> </span>--no-ignores<span class="w"> </span>example/example
+</span></code></pre></div>
+<h2 id="caching-between-runs">Caching between runs<a class="headerlink" href="#caching-between-runs" title="Permanent link">🔗</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Persistent caching (between runs of <code>zizmor</code>) is available in <code>v0.10.0</code> and later.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Caches can contain sensitive metadata, especially when auditing private
+repositories! Think twice before sharing your cache or reusing
+it across machine/visibility boundaries.</p>
+</div>
+<p><code>zizmor</code> caches HTTP responses from GitHub's REST APIs to speed up individual
+audits. This HTTP cache is persisted and re-used between runs as well.</p>
+<p>By default <code>zizmor</code> will cache to an appropriate user-level caching directory:</p>
+<ul>
+<li>Linux and macOS: <code>$XDG_CACHE_DIR</code> (<code>~/.cache/zizmor</code> by default)</li>
+<li>Windows: <code>~\AppData\Roaming\woodruffw\zizmor</code>.</li>
+</ul>
+<p>To override the default caching directory, pass <code>--cache-dir</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1"># cache in /tmp instead</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>zizmor<span class="w"> </span>--cache-dir<span class="w"> </span>/tmp/zizmor<span class="w"> </span>...
+</span></code></pre></div>
+<h2 id="other-github-hosts">Other GitHub hosts<a class="headerlink" href="#other-github-hosts" title="Permanent link">🔗</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Support for custom GitHub Enterprise instances is provided on a <strong>best-effort</strong>
+basis. If you're a corporate user of <code>zizmor</code> who is interested in improving
+<code>zizmor</code>'s GitHub Enterprise support, please
+<a href="https://github.com/zizmorcore/zizmor/issues/new">let us know</a>
+and <a href=".././#sponsoring">consider sponsoring</a> development in this area!</p>
+</div>
+<p><code>zizmor</code> supports GitHub instances other than <code>github.com</code>.</p>
+<p>To use it with your <a href="https://github.com/enterprise">GitHub Enterprise</a> instance
+(either cloud or self-hosted), pass your instance's domain with <code>--gh-hostname</code>
+or <code>GH_HOST</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>zizmor<span class="w"> </span>--gh-hostname<span class="w"> </span>custom.example.com<span class="w"> </span>...
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="c1"># or, with GH_HOST</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="nv">GH_HOST</span><span class="o">=</span>custom.ghe.com<span class="w"> </span>zizmor<span class="w"> </span>...
+</span></code></pre></div>
+<h2 id="limitations_1">Limitations<a class="headerlink" href="#limitations_1" title="Permanent link">🔗</a></h2>
+<p><code>zizmor</code> can help you secure your <abbr title="Continuous Integration / Continuous Deployment">CI/CD</abbr> setup by finding common,
+well-understood flaws.</p>
+<p>However, like all tools, <code>zizmor</code> is <strong>not a panacea</strong>, and has
+fundamental limitations that must be kept in mind. This page
+documents some of those limitations.</p>
+<h3 id="static-analysis"><code>zizmor</code> is a <em>static</em> analysis tool<a class="headerlink" href="#static-analysis" title="Permanent link">🔗</a></h3>
+<p><code>zizmor</code> is a <em>static</em> analysis tool. It never executes any code, nor does it
+have access to any runtime state.</p>
+<p>In contrast, many <abbr title="Continuous Integration / Continuous Deployment">CI/CD</abbr> systems (like GitHub Actions) are extremely dynamic,
+and can be influenced by inputs that can only be inspected at runtime.</p>
+<p>For example, here is a workflow where a job's matrix is generated
+at runtime by a previous job, making the matrix impossible to
+analyze statically:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="nt">build-matrix</span><span class="p">:</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Build the matrix</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">  </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="w">  </span><span class="nt">outputs</span><span class="p">:</span>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="w">    </span><span class="nt">matrix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ steps.set-matrix.outputs.matrix }}</span>
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="w">  </span><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">set-matrix</span>
+</span><span id="__span-29-8"><a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a><span class="w">      </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+</span><span id="__span-29-9"><a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a><span class="w">        </span><span class="no">echo &quot;matrix=$(python generate_matrix.py)&quot; &gt;&gt; &quot;${GITHUB_OUTPUT}&quot;</span>
+</span><span id="__span-29-10"><a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a>
+</span><span id="__span-29-11"><a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a><span class="nt">run</span><span class="p">:</span>
+</span><span id="__span-29-12"><a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ matrix.name }}</span>
+</span><span id="__span-29-13"><a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a><span class="w">  </span><span class="nt">needs</span><span class="p">:</span>
+</span><span id="__span-29-14"><a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">build-matrix</span>
+</span><span id="__span-29-15"><a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a><span class="w">  </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+</span><span id="__span-29-16"><a id="__codelineno-29-16" name="__codelineno-29-16" href="#__codelineno-29-16"></a><span class="w">  </span><span class="nt">strategy</span><span class="p">:</span>
+</span><span id="__span-29-17"><a id="__codelineno-29-17" name="__codelineno-29-17" href="#__codelineno-29-17"></a><span class="w">    </span><span class="nt">matrix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ fromJson(needs.build-matrix.outputs.matrix) }}</span>
+</span><span id="__span-29-18"><a id="__codelineno-29-18" name="__codelineno-29-18" href="#__codelineno-29-18"></a><span class="w">  </span><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-29-19"><a id="__codelineno-29-19" name="__codelineno-29-19" href="#__codelineno-29-19"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+</span><span id="__span-29-20"><a id="__codelineno-29-20" name="__codelineno-29-20" href="#__codelineno-29-20"></a><span class="w">        </span><span class="no">echo &quot;hello ${{ matrix.something }}&quot;</span>
+</span></code></pre></div>
+<p>In the above, the expansion of <code>${{ matrix.something }}</code> is entirely controlled
+by the output of <code>generate_matrix.py</code>, which is only known at runtime.</p>
+<p>In such cases, <code>zizmor</code> will err on the side of verbosity. For example,
+the <a href=".././audits/#template-injection">template-injection</a> audit will flag
+<code>${{ matrix.something }}</code> as a potential code injection risk, since it
+can't infer anything about what <code>matrix.something</code> might expand to.</p>
+<h3 id="definitions-only"><code>zizmor</code> audits workflow and action <em>definitions</em> only<a class="headerlink" href="#definitions-only" title="Permanent link">🔗</a></h3>
+<p><code>zizmor</code> audits workflow and action <em>definitions</em> only. That means the
+contents of <code>foo.yml</code> (for your workflow definitions) or <code>action.yml</code> (for your
+composite or Docker action definitions).</p>
+<p>In practice, this means that <code>zizmor</code> does <strong>not</strong> analyze other files
+referenced by workflow and action definitions. For example:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="nt">example</span><span class="p">:</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">  </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">  </span><span class="nt">steps</span><span class="p">:</span>
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">step-1</span>
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="w">      </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="w">        </span><span class="no">echo foo=$(bar) &gt;&gt; $GITHUB_ENV</span>
+</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>
+</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">step-2</span>
+</span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a><span class="w">      </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+</span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="w">        </span><span class="no"># some-script.sh contains the same code as step-1</span>
+</span><span id="__span-30-11"><a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a><span class="w">        </span><span class="no">./some-script.sh</span>
+</span></code></pre></div>
+<p><code>zizmor</code> can analyze <code>step-1</code> above, because the code it executes
+is present within the workflow definition itself. It <em>cannot</em> analyze
+<code>step-2</code> beyond the presence of a script execution, since it doesn't
+audit shell scripts or any other kind of files.</p>
+<p>More generally, <code>zizmor</code> cannot analyze files indirectly referenced within
+workflow/action definitions, as they may not actually exist until runtime.
+For example, <code>some-script.sh</code> above may have been generated or downloaded
+outside of any repository-tracked state.</p>
+<h3 id="yaml-anchors"><abbr title="YAML Ain't Markup Language">YAML</abbr> anchors<a class="headerlink" href="#yaml-anchors" title="Permanent link">🔗</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Beta</p>
+<p><code>zizmor</code>'s support for <abbr title="YAML Ain't Markup Language">YAML</abbr> anchors is currently in <strong>beta</strong>.
+If you encounter a problem, please
+<a href="https://github.com/zizmorcore/zizmor/issues/new">file a bug report</a>.</p>
+</div>
+<p><code>zizmor</code> tries very hard to present <em>useful</em> source spans in its audit
+results.</p>
+<p>To do this, <code>zizmor</code> needs to know a lot of about the inner workings
+of the <abbr title="YAML Ain't Markup Language">YAML</abbr> serialization format that its inputs are expressed in.</p>
+<p><abbr title="YAML Ain't Markup Language">YAML</abbr> is a complicated serialization format, but typical inputs <em>mostly</em> use
+a tractable subset of it. One conspicuous exception to this is
+<a href="https://yaml.org/spec/1.2.2/#3222-anchors-and-aliases"><abbr title="YAML Ain't Markup Language">YAML</abbr> anchors</a>,
+which GitHub has
+<a href="https://github.blog/changelog/2025-09-18-actions-yaml-anchors-and-non-public-workflow-templates/">decided to support</a>
+in workflow and action definitions as of September 2025.</p>
+<p>Anchors make <code>zizmor</code>'s analysis job <em>much</em> harder, as they introduce a
+layer of (arbitrarily deep) indirection and misalignment between the
+deserialized object model (which is what <code>zizmor</code> analyzes) and the source
+representation (which <code>zizmor</code> spans back to).</p>
+<p>If you're having issues with inputs containing anchors, see
+<a href=".././troubleshooting/#yaml-anchors">Troubleshooting - <abbr title="YAML Ain't Markup Language">YAML</abbr> anchors</a>.</p>
+<h3 id="parallel-steps">Parallel steps<a class="headerlink" href="#parallel-steps" title="Permanent link">🔗</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Support for parallel steps is available in <code>v1.27.0</code> and later.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Experimental</p>
+<p><code>zizmor</code>'s support for parallel steps is currently <strong>experimental</strong>.
+You will probably encounter bugs if you run <code>zizmor</code> on a GitHub Actions
+workflow that uses parallel steps; please
+<a href="https://github.com/zizmorcore/zizmor/issues/new">report any issues you have</a>!</p>
+</div>
+<p>As of June 2026, GitHub Actions <a href="https://github.blog/changelog/2026-06-25-actions-steps-can-now-be-run-in-parallel/">supports parallel steps</a>. This support adds
+several news features to Actions's syntax, most notably a <code class="language-yaml highlight"><span class="nt">parallel</span><span class="p">:</span></code> block
+under which steps can be defined to make them run in parallel, rather than
+the default of serial execution.</p>
+<p><code>zizmor</code> makes an effort to handle parallel steps in the same way that serial
+steps are handled. In other words: anything that <em>would</em> be flagged in a serial
+step <em>should</em> also be flagged if nested inside a <code class="language-yaml highlight"><span class="nt">parallel</span><span class="p">:</span></code> block.</p>
+<h3 id="workflow-lockfiles">GitHub Actions workflow lockfiles<a class="headerlink" href="#workflow-lockfiles" title="Permanent link">🔗</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Support for workflow lockfiles is available in <code>v1.32.0</code> and later.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Experimental</p>
+<p><code>zizmor</code>'s support for workflow lockfiles is currently <strong>experimental</strong>.
+You will probably encounter bugs if you run <code>zizmor</code> on a repository
+that uses a lockfile; please
+<a href="https://github.com/zizmorcore/zizmor/issues/new">report any issues you have</a>!</p>
+</div>
+<p>As of October 2026, GitHub Actions <a href="https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/">supports lockfiles for workflows</a>.</p>
+<p>zizmor makes a best-effort attempt to remain compatible with whatever the current
+state is, but will not retain backwards compatibility
+beyond what GitHub decides to support.</p>
+<p>If you decide to experiment with workflow lockfiles (and <code>zizmor</code>'s support
+for them), we <strong>strongly encourage</strong> you to read GitHub's <a href="https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles">workflow dependency lockfiles</a>
+documentation and be aware of some current limitations:</p>
+<ul>
+<li>
+<p>Workflow lockfiles cannot currently lock reusable workflow calls.</p>
+<p>If you have reusable workflow calls, you currently need to hash-pin them
+manually. <code>zizmor</code>'s <a href=".././audits/#unpinned-uses">unpinned-uses</a> audit will flag this.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>See <a class="magiclink magiclink-github magiclink-issue" href="https://github.com/github/gh-actions-lock/issues/179" title="GitHub Issue: github/gh-actions-lock #179">github/gh-actions-lock#179</a> for more information.</p>
+</div>
+</li>
+<li>
+<p>Workflow lockfiles cannot currently lock composite actions themselves (i.e.
+  <code>action.yml</code> definitions). Composite actions are locked indirectly when <em>used</em>
+  by a workflow, but not on their own yet.</p>
+<p>If you have composite action definitions, you currently need to hash-pin them
+manually. <code>zizmor</code>'s <a href=".././audits/#unpinned-uses">unpinned-uses</a> audit will flag this.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>See <a class="magiclink magiclink-github magiclink-issue" href="https://github.com/github/gh-actions-lock/issues/183" title="GitHub Issue: github/gh-actions-lock #183">github/gh-actions-lock#183</a> for more information.</p>
+</div>
+</li>
+<li>
+<p>Workflow lockfiles cannot currently lock some other forms of action mutability,
+  including Docker images.</p>
+<p>If you have Docker image references, you currently need to hash-pin them
+manually. <code>zizmor</code>'s <a href=".././audits/#unpinned-images">unpinned-images</a> audit will flag this.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>See <a class="magiclink magiclink-github magiclink-issue" href="https://github.com/github/gh-actions-lock/issues/128" title="GitHub Issue: github/gh-actions-lock #128">github/gh-actions-lock#128</a> for more information.</p>
+</div>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../quickstart/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Quickstart">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Quickstart
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../audits/" class="md-footer__link md-footer__link--next" aria-label="Next: Audit Rules">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Audit Rules
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2024 William Woodruff
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/zizmorcore/zizmor" target="_blank" rel="noopener" title="zizmorcore&#x2f;zizmor on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+      
+    
+    
+    
+    <a href="https://infosec.exchange/@yossarian" target="_blank" rel="noopener me" title="@yossarian@infosec.exchange on Mastodon" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M433 179.1c0-97.2-63.7-125.7-63.7-125.7-62.5-28.7-228.6-28.4-290.5 0 0 0-63.7 28.5-63.7 125.7 0 115.7-6.6 259.4 105.6 289.1 40.5 10.7 75.3 13 103.3 11.4 50.8-2.8 79.3-18.1 79.3-18.1l-1.7-36.9s-36.3 11.4-77.1 10.1c-40.4-1.4-83-4.4-89.6-54-.6-4.6-.9-9.3-.9-13.9 85.6 20.9 158.7 9.1 178.7 6.7 56.1-6.7 105-41.3 111.2-72.9 9.8-49.8 9-121.5 9-121.5zm-75.1 125.2h-46.6V190.1c0-49.7-64-51.6-64 6.9v62.5H201V197c0-58.5-64-56.6-64-6.9v114.2H90.3c0-122.1-5.2-147.9 18.4-175 25.9-28.9 79.8-30.8 103.8 6.1l11.6 19.5 11.6-19.5c24.1-37.1 78.1-34.8 103.8-6.1 23.7 27.3 18.4 53 18.4 175"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://bsky.app/profile/yossarian.net" target="_blank" rel="noopener" title="@yossarian.net on Bluesky" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M407.8 294.7c-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3M288 227.1c-26.1-50.7-97.1-145.2-163.1-191.8C61.6-9.4 37.5-1.7 21.6 5.5 3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7 3.3-.5 6.6-.9 10-1.4-3.3.5-6.6 1-10 1.4-93.9 14-177.3 48.2-67.9 169.9C220.6 589.1 265.1 437.8 288 361.1c22.9 76.7 49.2 222.5 185.6 103.4 102.4-103.4 28.1-156-65.8-169.9-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3 64.1 7.1 133.6-15.1 153.2-80.7C566.9 194 576 75 576 58.4s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8C385.1 81.9 314.1 176.4 288 227.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://discord.com/invite/PGU3zGZuGG" target="_blank" rel="noopener" title="Join the Zizmor Discord" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://pypi.org/project/zizmor/" target="_blank" rel="noopener" title="Zizmor on PyPI" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://crates.io/crates/zizmor" target="_blank" rel="noopener" title="Zizmor on crates.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="m508.5 249.8-21.8-13.5c-.2-2-.3-3.9-.5-5.9l18.7-17.5c.9-.9 1.6-1.9 2-3.1s.5-2.5.2-3.7-.8-2.4-1.6-3.3-1.8-1.7-3-2.1l-24-9c-.5-1.9-1.1-3.8-1.7-5.6l15-20.8c.7-1 1.2-2.2 1.3-3.4s0-2.5-.5-3.7-1.2-2.2-2.2-2.9-2.1-1.3-3.4-1.5l-25.4-4.2c-.9-1.7-1.8-3.4-2.7-5.2l10.7-23.4c.5-1.1.7-2.4.6-3.6s-.5-2.4-1.2-3.5-1.6-1.9-2.8-2.5-2.4-.8-3.6-.8l-25.8.9c-1.2-1.5-2.4-2.9-3.6-4.4l5.8-25.3c.3-1.2.3-2.5-.1-3.7s-1-2.3-1.9-3.2-2-1.5-3.2-1.9-2.5-.4-3.7-.1l-25.1 6c-1.4-1.2-2.9-2.4-4.4-3.6l.9-25.8c.1-1.3-.2-2.5-.8-3.6s-1.4-2.1-2.5-2.8-2.2-1.1-3.5-1.2-2.5.1-3.7.6l-23.3 10.7-5.1-2.7-4.2-25.4c-.2-1.2-.7-2.4-1.5-3.4s-1.8-1.7-2.9-2.2-2.4-.7-3.7-.5-2.4.6-3.4 1.3l-20.9 15c-1.9-.6-3.8-1.1-5.6-1.7l-9-24c-.4-1.2-1.2-2.2-2.1-3S307.2 5.2 306 5s-2.5-.2-3.7.2-2.3 1.1-3.1 2l-17.6 18.7c-2-.2-3.9-.4-5.9-.5L262.3 3.5c-.7-1.1-1.6-1.9-2.7-2.6S257.3 0 256 0s-2.5.3-3.6.9-2 1.5-2.7 2.6l-13.5 21.8c-2 .2-3.9.3-5.9.6L212.9 7.1c-.9-.9-1.9-1.6-3.1-2s-2.5-.5-3.7-.2-2.4.8-3.3 1.6-1.7 1.8-2.1 3l-9 24c-1.9.6-3.8 1.1-5.7 1.7l-20.8-15c-1-.7-2.2-1.2-3.4-1.3s-2.5 0-3.7.5-2.2 1.2-2.9 2.2-1.3 2.1-1.5 3.4l-4.2 25.4c-1.7.9-3.4 1.8-5.2 2.7l-23.4-10.5c-1.1-.5-2.4-.7-3.7-.6s-2.5.5-3.5 1.2-1.9 1.7-2.5 2.8-.8 2.4-.8 3.6l.9 25.8c-1.5 1.2-3 2.4-4.4 3.6l-25.1-6c-1.2-.3-2.5-.3-3.7.1s-2.3 1-3.2 1.9-1.5 2-1.9 3.2-.4 2.5-.1 3.7l6 25.1c-1.2 1.4-2.4 2.9-3.6 4.4l-25.8-.9c-1.3 0-2.5.2-3.6.8s-2.1 1.4-2.8 2.4-1.1 2.2-1.2 3.5.1 2.5.6 3.6l10.7 23.4c-.9 1.7-1.8 3.4-2.7 5.2l-25.4 4.1c-1.2.2-2.4.7-3.4 1.5s-1.7 1.8-2.2 2.9-.7 2.4-.5 3.7.6 2.4 1.3 3.4l15 20.8c-.6 1.9-1.1 3.8-1.7 5.7l-24 9c-1.2.4-2.2 1.2-3 2.1s-1.4 2.1-1.6 3.3-.2 2.5.2 3.7 1.1 2.3 2 3.1l18.7 17.5c-.2 2-.4 3.9-.6 5.9L3.5 249.8c-1.1.7-1.9 1.6-2.6 2.7s-.9 2.3-.9 3.6.3 2.5.9 3.6 1.5 2 2.6 2.7l21.8 13.5c.2 2 .3 3.9.6 5.9L7.1 299.1c-.9.9-1.6 1.9-2 3.1s-.5 2.5-.2 3.7.8 2.4 1.6 3.3 1.8 1.7 3 2.1l24 9c.6 1.9 1.1 3.8 1.7 5.6l-15 20.8c-.7 1-1.2 2.2-1.3 3.4s0 2.5.5 3.7 1.2 2.2 2.2 2.9 2.1 1.3 3.4 1.5l25.4 4.2 2.7 5.1-10.5 23.6c-.5 1.1-.7 2.4-.6 3.6s.5 2.5 1.2 3.5c.7 1.1 1.6 1.9 2.7 2.5s2.4.8 3.6.8l25.8-.9c1.2 1.5 2.4 2.9 3.6 4.4L73 430.2c-.3 1.2-.3 2.5.1 3.7s1 2.3 1.9 3.2 2 1.5 3.2 1.9 2.5.4 3.7.1l25.2-5.9c1.5 1.2 2.9 2.4 4.4 3.6l-.9 25.8c0 1.3.2 2.5.8 3.6s1.4 2.1 2.5 2.8 2.2 1.1 3.5 1.2 2.5-.1 3.6-.6l23.4-10.7 5.1 2.7 4.2 25.4c.2 1.2.7 2.4 1.5 3.4s1.8 1.8 2.9 2.2 2.4.7 3.7.5 2.4-.6 3.4-1.3l20.8-15c1.9.6 3.8 1.1 5.6 1.7l9 24c.4 1.2 1.2 2.2 2.1 3s2.1 1.4 3.3 1.6 2.5.2 3.7-.2 2.3-1.1 3.1-2l17.5-18.7c2 .2 3.9.4 5.9.6l13.5 21.8c.7 1.1 1.6 1.9 2.7 2.6s2.3.9 3.6.9 2.5-.3 3.6-.9 2-1.5 2.7-2.6l13.5-21.8c2-.2 3.9-.3 5.9-.6l17.5 18.7c.9.9 1.9 1.6 3.1 2s2.5.5 3.7.2 2.4-.8 3.3-1.6 1.7-1.8 2.1-3l9-24c1.9-.6 3.8-1.1 5.6-1.7l20.8 15c1 .7 2.2 1.2 3.4 1.3s2.5 0 3.7-.5 2.2-1.2 2.9-2.2 1.3-2.1 1.5-3.4l4.2-25.4 5.1-2.7 23.4 10.7c1.1.5 2.4.7 3.6.6s2.4-.5 3.5-1.2 1.9-1.6 2.5-2.8.8-2.4.8-3.6l-.9-25.8c1.5-1.2 2.9-2.4 4.4-3.6l25.2 5.9c1.2.3 2.5.3 3.7-.1s2.3-1 3.2-1.9 1.5-2 1.9-3.2.4-2.5.1-3.7l-5.9-25.2c1.2-1.4 2.4-2.9 3.6-4.4l25.8.9c1.3.1 2.5-.2 3.6-.8s2.1-1.4 2.8-2.5c.7-1 1.1-2.2 1.2-3.5s-.1-2.5-.6-3.6l-10.7-23.4 2.7-5.1 25.4-4.2c1.2-.2 2.4-.7 3.4-1.5s1.8-1.8 2.2-2.9.7-2.4.5-3.7-.6-2.4-1.3-3.4l-15-20.8c.6-1.9 1.1-3.8 1.7-5.6l24-9c1.2-.4 2.2-1.2 3-2.1s1.4-2.1 1.6-3.3.2-2.5-.2-3.7-1.1-2.3-2-3.1l-18.7-17.5c.2-1.9.4-3.9.6-5.9l21.8-13.5c1.1-.7 1.9-1.6 2.6-2.7s.9-2.3.9-3.6-.3-2.5-.9-3.6-1.5-2-2.6-2.7m-151 129.1c-3.6-.8-7.4-.1-10.5 1.9s-5.3 5.2-6 8.8l-7.6 35.7c-24.6 11.1-51.3 16.8-78.3 16.7s-53.6-6.1-78.1-17.4l-7.6-35.7c-.4-1.8-1.1-3.5-2.1-5s-2.4-2.8-3.9-3.8-3.2-1.7-5-2-3.6-.3-5.4.1l-31.5 6.8c-5.8-6-11.3-12.5-16.3-19.2h153.2c1.7 0 2.9-.3 2.9-1.9v-54.2c0-1.6-1.2-1.9-2.9-1.9h-44.8v-34.4h48.5c4.4 0 23.7 1.3 29.8 25.9 1.9 7.5 6.2 32.1 9.1 40 2.9 8.8 14.6 26.5 27.1 26.5h79c-5.3 7.1-11.1 13.8-17.3 20.1l-32.1-6.9zm25.8 34.5c0 3-.9 6-2.6 8.5s-4 4.5-6.8 5.6-5.8 1.5-8.8.9-5.7-2-7.8-4.2-3.6-4.8-4.2-7.8-.3-6 .8-8.8 3.1-5.2 5.6-6.9 5.4-2.6 8.5-2.6h.4c4 .1 7.7 1.8 10.5 4.6s4.3 6.7 4.3 10.6h.1zm-225.6-.7c0 3-.9 6-2.6 8.5s-4.1 4.5-6.8 5.6-5.8 1.5-8.8.9-5.7-2-7.8-4.2-3.6-4.8-4.2-7.8-.3-6 .9-8.8 3.1-5.2 5.6-6.8 5.4-2.6 8.5-2.6h.5c4 .1 7.7 1.8 10.5 4.6s4.3 6.7 4.3 10.6h.1zM69.6 234.2l32.8-14.6c1.7-.7 3.2-1.8 4.4-3.1s2.2-2.9 2.9-4.6 1-3.5.9-5.3-.5-3.6-1.2-5.3l-6.8-15.2h26.6v119.7H75.6c-6.6-23.2-8.7-47.6-6.1-71.6zm-11.3-36.1c0-2 .4-4 1.2-5.8s1.9-3.5 3.3-4.9 3.1-2.5 4.9-3.3 3.8-1.2 5.8-1.2h.5c3 .1 5.9 1 8.3 2.8s4.3 4.1 5.4 6.9 1.3 5.8.7 8.8-2.1 5.6-4.3 7.7-4.9 3.5-7.8 4.1-6 .2-8.7-.9-5.1-3.1-6.8-5.6-2.5-5.4-2.5-8.4zm155.2 24.5v-35.3h63.3c3.3 0 23.1 3.8 23.1 18.6 0 12.3-15.2 16.7-27.7 16.7zM399 306.7c-9.8 1.1-20.6-4.1-22-10.1-5.8-32.5-15.4-39.4-30.6-51.4 18.9-12 38.5-29.6 38.5-53.3 0-25.5-17.5-41.6-29.4-49.5-16.8-11-35.3-13.2-40.3-13.2H116.3c27.5-30.7 64.4-51.5 104.9-59.2l23.5 24.6c1.3 1.3 2.8 2.4 4.4 3.1s3.5 1.1 5.3 1.2 3.6-.3 5.3-.9 3.2-1.7 4.6-2.9l26.3-25c26.8 5 52.1 15.8 74.3 31.6s40.6 36.2 54.1 59.9l-18 40.6c-1.5 3.4-1.5 7.2-.2 10.6s3.9 6.2 7.3 7.7l34.6 15.3c1.1 10.8 1.2 21.7.4 32.5h-19.3c-1.9 0-2.7 1.3-2.7 3.1v8.8c0 20.8-11.7 25.3-22 26.5zM240 60.2c0-4 1.6-7.9 4.5-10.7s6.7-4.5 10.7-4.5h.4c3 .1 5.9 1 8.4 2.8s4.3 4.1 5.4 6.9 1.3 5.8.7 8.8-2.1 5.6-4.3 7.7-4.9 3.5-7.8 4-6 .2-8.7-.9-5.1-3.1-6.8-5.6-2.5-5.4-2.5-8.4zM436.8 214c-2 0-4-.4-5.8-1.2s-3.5-1.9-4.9-3.3-2.5-3.1-3.3-4.9-1.2-3.8-1.2-5.8.4-4 1.2-5.8 1.9-3.5 3.3-4.9 3.1-2.5 4.9-3.3 3.8-1.2 5.8-1.2h.4c4 .1 7.9 1.7 10.7 4.6s4.4 6.8 4.3 10.8-1.7 7.9-4.6 10.7-6.8 4.4-10.8 4.3"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.expand","navigation.footer","navigation.sections","navigation.tracking","content.action.edit","content.action.view","content.code.copy","content.code.annotate"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+    
+  </body>
+</html>
